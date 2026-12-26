@@ -10,8 +10,36 @@ const viewer=document.querySelector('.photo-viewer');
 const viewerTitle=document.querySelector('#viewer-title');
 let currentPhoto=0;
 const visiblePhotos=()=>albumItems.filter(item=>!item.hidden);
-function showPhoto(index){const items=visiblePhotos();if(!items.length)return;currentPhoto=(index+items.length)%items.length;viewerTitle.textContent=items[currentPhoto].dataset.title;}
-albumItems.forEach(item=>item.addEventListener('click',()=>{const items=visiblePhotos();showPhoto(items.indexOf(item));viewer.hidden=false;document.body.classList.add('viewer-open');viewer.querySelector('.viewer-close').focus()}));
+const viewerPhoto=viewer?.querySelector('.viewer-photo');
+const viewerFallback=viewer?.querySelector('.viewer-fallback');
+const viewerCaption=viewer?.querySelector('.viewer-caption');
+function showPhoto(index){
+ const items=visiblePhotos();if(!items.length)return;
+ currentPhoto=(index+items.length)%items.length;
+ const item=items[currentPhoto];
+ viewerTitle.textContent=item.dataset.title;
+ const source=item.dataset.image;
+ if(source){
+  viewerPhoto.src=source;
+  viewerPhoto.hidden=false;
+  viewerFallback.hidden=true;
+  viewerCaption.textContent=' ';
+ }else{
+  viewerPhoto.removeAttribute('src');
+  viewerPhoto.hidden=true;
+  viewerFallback.hidden=false;
+  viewerCaption.textContent='掲載写真を準備中です';
+ }
+}
+albumItems.forEach(item=>{
+ const image=item.querySelector('.album-photo');
+ if(image&&item.dataset.image){
+  image.src=item.dataset.image;
+  image.addEventListener('load',()=>{image.classList.add('is-loaded');image.parentElement.classList.add('has-photo')});
+  image.addEventListener('error',()=>{image.removeAttribute('src')});
+ }
+ item.addEventListener('click',()=>{const items=visiblePhotos();showPhoto(items.indexOf(item));viewer.hidden=false;document.body.classList.add('viewer-open');viewer.querySelector('.viewer-close').focus()});
+});
 function closeViewer(){viewer.hidden=true;document.body.classList.remove('viewer-open')}
 viewer?.querySelector('.viewer-close')?.addEventListener('click',closeViewer);
 viewer?.querySelector('.viewer-prev')?.addEventListener('click',()=>showPhoto(currentPhoto-1));
@@ -77,4 +105,21 @@ document.addEventListener('keydown',event=>{if(viewer?.hidden)return;if(event.ke
    if(toggle){toggle.textContent='☰';toggle.setAttribute('aria-label','メニューを開く');toggle.focus()}
   }
  });
+})();
+
+
+/* STEP 07: touch-friendly album viewer */
+(function(){
+ let startX=0,startY=0;
+ const content=viewer?.querySelector('.viewer-content');
+ content?.addEventListener('touchstart',event=>{
+  const touch=event.changedTouches[0];startX=touch.clientX;startY=touch.clientY;
+ },{passive:true});
+ content?.addEventListener('touchend',event=>{
+  const touch=event.changedTouches[0];
+  const dx=touch.clientX-startX,dy=touch.clientY-startY;
+  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25){
+   showPhoto(currentPhoto+(dx<0?1:-1));
+  }
+ },{passive:true});
 })();
