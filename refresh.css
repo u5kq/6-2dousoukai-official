@@ -299,3 +299,94 @@ body,
  .rsvp-google-frame{min-height:1150px}
  .footer-signoff-copy{max-width:66%!important}
 }
+
+
+/* STEP 02 — HOME visual identity and whole-page design refinement */
+:root{
+ --home-ink:#403832;
+ --home-rose:#bd7884;
+ --home-line:#eadfd2;
+ --home-shadow:0 18px 48px rgba(76,55,38,.085);
+}
+body{letter-spacing:.015em}
+.topbar{border-bottom-color:#eadfd2;background:rgba(255,250,242,.94)}
+.brand-name{font-size:13px;letter-spacing:.035em}
+.hero-editorial{
+ min-height:590px;
+ margin-top:20px;
+ background:
+  radial-gradient(circle at 78% 24%,rgba(255,255,255,.88) 0 9%,transparent 9.5%),
+  radial-gradient(circle at 14% 88%,rgba(244,223,155,.22),transparent 28%),
+  linear-gradient(118deg,#fff8ef 0%,#fff2ef 54%,#eff6f0 100%);
+ border-color:#efe3d8;
+ box-shadow:0 24px 58px rgba(77,57,40,.09);
+}
+.hero-editorial:before{
+ content:"";
+ position:absolute;
+ width:420px;height:420px;
+ right:-130px;top:-170px;
+ border:1px solid rgba(190,139,139,.18);
+ border-radius:50%;
+ box-shadow:0 0 0 24px rgba(255,255,255,.16),0 0 0 48px rgba(255,255,255,.12);
+ pointer-events:none;
+}
+.hero-copy-block{position:relative;z-index:2}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 13px;border:1px solid #eadbd2;border-radius:999px;background:#fffdf8b8;color:#a57978;font-size:9px;letter-spacing:.18em}
+.hero-eyebrow:before{content:"✳";font-size:12px;color:#d49b87}
+.hero-editorial h1{font-size:clamp(62px,8.2vw,104px);letter-spacing:.045em;text-shadow:0 3px 0 rgba(255,255,255,.7)}
+.hero-editorial h1 span{display:inline-block;padding-right:.08em;color:#b96f7e}
+.hero-lead{font-size:clamp(14px,1.5vw,17px);letter-spacing:.12em}
+.hero-art.hero-mascot-wrap{
+ width:min(100%,410px);height:360px;
+ border:1px solid rgba(255,255,255,.8);
+ background:linear-gradient(145deg,#f6dedf 0%,#fbefd5 54%,#e3eee1 100%);
+ box-shadow:inset 0 0 0 10px rgba(255,255,255,.42),0 22px 45px rgba(91,70,51,.09);
+}
+.hero-mascot{padding:26px}
+.hero-date-chip{border-radius:999px;box-shadow:0 5px 18px rgba(91,70,51,.045)}
+.primary-button{background:#4a4039;letter-spacing:.04em}
+.primary-button:hover{background:#66564c}
+.share-site-button{background:rgba(255,253,249,.78)}
+.section-wrap{scroll-margin-top:100px}
+.section-heading-row,.event-heading,.rsvp-heading,.payment-heading,.contact-section{position:relative}
+.mini-kicker{display:inline-block;padding:5px 10px;border-radius:999px;background:#f8e9e7;color:#a66f76;font-size:9px;letter-spacing:.16em}
+.section-heading-row h2,.event-heading h2,.rsvp-heading h2,.payment-heading h2,.contact-section>h2{color:#473d36;letter-spacing:.035em}
+.memories{border-radius:25px;background:linear-gradient(145deg,#fffefa,#fffaf3);box-shadow:var(--home-shadow)}
+.album-item{border-radius:17px!important}
+.album-item .photo-placeholder{overflow:hidden}
+.album-photo{transition:transform .35s ease}
+.album-item:hover .album-photo{transform:scale(1.035)}
+.filter-chip{background:#fffdf9}
+.filter-chip.active,.filter-chip[aria-pressed="true"]{background:#f6e5e5;border-color:#dcb9bc;color:#925d66}
+.event-ticket{border-radius:22px;box-shadow:var(--home-shadow)}
+.event-ticket .ticket-date{background:linear-gradient(105deg,#f7e4e2,#fbf0d9 58%,#eef3e9)}
+.event-countdown{border-radius:17px}
+.rsvp-panel,.payment-board,.contact-paper{box-shadow:var(--home-shadow)}
+.rsvp-form-shell{border-radius:18px}
+.payment-mode-button{transition:background .2s,border-color .2s,transform .2s}
+.payment-mode-button:active{transform:scale(.985)}
+.contact-method-card{transition:transform .2s,box-shadow .2s}
+.contact-method-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(76,55,38,.05)}
+.footer-premium{margin-top:30px}
+.footer-signoff{border-radius:5px!important}
+.footer-signoff-goal{letter-spacing:.025em}
+@media(max-width:760px){
+ .hero-editorial{min-height:0;padding:34px 19px 28px}
+ .hero-editorial h1{font-size:clamp(55px,13.8vw,76px);line-height:1.2}
+ .hero-art.hero-mascot-wrap{width:min(72vw,275px);height:225px}
+ .hero-mascot{padding:15px}
+ .hero-date-chip{gap:8px;padding:9px 12px}
+ .section-wrap{scroll-margin-top:82px}
+ .memories{border-radius:20px}
+ .event-ticket{border-radius:17px}
+ .footer-premium{margin-top:18px}
+}
+@media(max-width:390px){
+ .hero-eyebrow{font-size:8px;letter-spacing:.12em}
+ .hero-actions{gap:10px}
+ .hero-date-chip strong{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+ .album-photo,.contact-method-card,.payment-mode-button{transition:none!important}
+}
