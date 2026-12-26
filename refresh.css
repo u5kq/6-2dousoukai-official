@@ -919,3 +919,10 @@ a,button{touch-action:manipulation}
  .footer-signoff-goal{font-size:clamp(21px,6.2vw,27px)!important}
  .footer-fuwarin{max-width:25%!important;max-height:78px!important}
 }
+
+
+/* TWO ORGANIZER PROFILE CARDS */
+.organizer-profiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.organizer-profiles .organizer-profile{height:100%;min-width:0;align-items:flex-start}
+.organizer-profiles .organizer-profile h2{overflow-wrap:anywhere}
+@media(max-width:600px){.organizer-profiles{grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:17px}.organizer-profiles .organizer-profile{padding:17px 15px!important}}
