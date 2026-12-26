@@ -26,6 +26,18 @@
       "alt": "行事・日常の一コマ",
       "tone": "photo-event",
       "icon": "✏️"
+    },
+    {
+      "id": "town-01",
+      "title": "宮崎台駅の駅舎",
+      "category": "town",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Miyazakidai-Sta.jpg",
+      "alt": "2003年に撮影された宮崎台駅の駅舎正面",
+      "tone": "photo-school",
+      "icon": "🚉",
+      "credit": "写真：KP.NN／2003年4月1日撮影／CC BY-SA 3.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Miyazakidai-Sta.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     }
   ]
 }
