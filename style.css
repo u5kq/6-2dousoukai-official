@@ -1026,3 +1026,25 @@ main>section:not(.hero){scroll-margin-top:88px}
  .onsite-note{grid-template-columns:1fr;gap:3px}
 }
 @media(prefers-reduced-motion:reduce){.payment-screen{animation:none}.payment-mode-button{transition:none}}
+
+
+/* Compact payment panel: essential information only */
+.payment-compact{max-width:900px}
+.payment-compact .payment-heading{text-align:center;margin-bottom:20px}
+.payment-compact .payment-board{max-width:620px;padding:clamp(18px,3vw,30px);border:1px solid #eadfce;border-radius:18px;background:#fffdf8;box-shadow:0 10px 30px #49321b08}
+.payment-compact .payment-total{padding:5px 0 18px}
+.payment-compact .payment-total>span{color:#89796c;font-size:11px}
+.payment-compact .payment-total>strong{display:block;margin-top:2px;font:900 clamp(30px,5vw,40px)/1.2 Nunito,sans-serif;color:#403831}
+.payment-compact .payment-mode-switch{margin:0 auto 18px;max-width:100%;background:#f8f2e9}
+.payment-compact .payment-screen{min-height:108px;padding:17px 18px;background:#f7faf4;border:1px solid #e1eadb;border-radius:12px}
+.payment-status-line{display:flex;align-items:center;gap:8px;font-size:12px;color:#617b57}
+.payment-status-dot{width:8px;height:8px;border-radius:50%;background:#d7ad55}
+.payment-brief{margin:8px 0 0;color:#766b62;font-size:11px;line-height:1.8}
+.payment-compact .payment-checkout-link{display:flex;justify-content:center;align-items:center;min-height:40px;margin-top:12px;padding:8px 12px;border-radius:8px;background:#eee9e1;color:#8b8177;text-decoration:none;font-size:10px}
+.payment-parent-brief{margin:14px 2px 0;color:#8a7e72;font-size:10px;line-height:1.8;text-align:center}
+@media(max-width:600px){
+ .payment-compact .payment-board{padding:16px 13px;border-radius:14px}
+ .payment-compact .payment-mode-switch{margin-bottom:13px}
+ .payment-compact .payment-screen{min-height:100px;padding:14px}
+ .payment-brief{font-size:10px}
+}
