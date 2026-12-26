@@ -676,3 +676,47 @@ button:focus-visible,a:focus-visible{outline-offset:3px}
  html{scroll-behavior:auto}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* FINAL RHYTHM PASS — consistent page gutters and footer spacing */
+.organizer-page{min-height:0!important}
+.organizer-hero{margin-bottom:0!important}
+.organizer-content{padding-top:30px!important;padding-bottom:42px!important}
+.organizer-profile{gap:22px;padding:clamp(22px,3.5vw,30px)!important}
+.organizer-message{margin-top:20px!important;padding:clamp(24px,4vw,40px)!important}
+.organizer-message h2{margin:10px 0 18px!important}
+.organizer-message p{margin-bottom:12px!important;line-height:2.05!important}
+.organizer-signature{margin-top:20px!important;padding-top:14px!important}
+.organizer-values{gap:12px!important;margin-top:20px!important}
+.organizer-value{padding:19px 17px!important}
+.organizer-bottom{gap:10px!important;margin-top:22px!important}
+.organizer-bottom a{min-height:43px!important}
+.organizer-disclaimer{margin-top:13px!important;line-height:1.7!important}
+.footer-premium{margin-top:0!important}
+.footer-signoff{min-height:190px!important;margin-bottom:23px!important}
+.footer-nav{padding-top:16px!important;padding-bottom:18px!important}
+.footer-bottom{padding-top:15px!important}
+.footer-inner{padding-bottom:14px!important}
+@media(max-width:760px){
+ .organizer-content{padding-top:20px!important;padding-bottom:28px!important}
+ .organizer-profile{gap:12px!important;padding:20px 17px!important}
+ .organizer-message{margin-top:12px!important;padding:22px 18px!important}
+ .organizer-message h2{margin:9px 0 14px!important}
+ .organizer-message p{margin-bottom:10px!important;line-height:1.95!important}
+ .organizer-signature{margin-top:15px!important;padding-top:12px!important}
+ .organizer-values{gap:9px!important;margin-top:13px!important}
+ .organizer-value{padding:15px 16px!important}
+ .organizer-bottom{gap:8px!important;margin-top:17px!important}
+ .organizer-bottom a{min-height:44px!important}
+ .organizer-disclaimer{margin-top:10px!important}
+ .footer-signoff{min-height:158px!important;margin-bottom:17px!important;padding:20px 16px!important}
+ .footer-nav{padding-top:13px!important;padding-bottom:14px!important}
+ .footer-bottom{padding-top:12px!important}
+ .footer-inner{padding-bottom:10px!important}
+}
+@media(max-width:390px){
+ .organizer-content{padding-top:17px!important;padding-bottom:24px!important}
+ .organizer-message{padding:19px 15px!important}
+ .organizer-value{padding:14px!important}
+ .footer-signoff{min-height:148px!important;padding:18px 14px!important}
+}
