@@ -1,0 +1,31 @@
+{
+  "photos": [
+    {
+      "id": "memory-01",
+      "title": "みんなの集合写真",
+      "category": "friends",
+      "image": "",
+      "alt": "みんなの集合写真",
+      "tone": "photo-group",
+      "icon": "📷"
+    },
+    {
+      "id": "memory-02",
+      "title": "学校での思い出",
+      "category": "school",
+      "image": "",
+      "alt": "学校での思い出",
+      "tone": "photo-school",
+      "icon": "🌸"
+    },
+    {
+      "id": "memory-03",
+      "title": "行事・日常の一コマ",
+      "category": "event",
+      "image": "",
+      "alt": "行事・日常の一コマ",
+      "tone": "photo-event",
+      "icon": "✏️"
+    }
+  ]
+}
