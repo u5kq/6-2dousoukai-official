@@ -18,3 +18,29 @@ viewer?.querySelector('.viewer-prev')?.addEventListener('click',()=>showPhoto(cu
 viewer?.querySelector('.viewer-next')?.addEventListener('click',()=>showPhoto(currentPhoto+1));
 viewer?.addEventListener('click',event=>{if(event.target===viewer)closeViewer()});
 document.addEventListener('keydown',event=>{if(viewer?.hidden)return;if(event.key==='Escape')closeViewer();if(event.key==='ArrowLeft')showPhoto(currentPhoto-1);if(event.key==='ArrowRight')showPhoto(currentPhoto+1)});
+
+/* STEP 05: opening screen */
+(function(){
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!reduced){
+  const opening=document.createElement('div');
+  opening.className='opening-screen';
+  opening.setAttribute('aria-hidden','true');
+  opening.innerHTML='<div class="opening-inner"><div class="opening-mark">6-2</div><h1 class="opening-title">6年2組<br><span>同窓会</span></h1></div>';
+  document.body.appendChild(opening);
+  window.setTimeout(()=>opening.classList.add('is-leaving'),1050);
+  window.setTimeout(()=>opening.remove(),1750);
+ }
+})();
+/* Gentle section entrance */
+(function(){
+ const sections=[...document.querySelectorAll('main > section')];
+ if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ sections.forEach(section=>section.classList.add('reveal-on-scroll'));
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}
+  });
+ },{threshold:.12});
+ sections.forEach(section=>observer.observe(section));
+})();
