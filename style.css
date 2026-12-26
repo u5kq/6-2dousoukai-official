@@ -103,3 +103,16 @@ button,a{-webkit-tap-highlight-color:transparent}
  .viewer-prev{left:5px}.viewer-next{right:5px}
 }
 @media(prefers-reduced-motion:reduce){.album-photo{transition:none}}
+
+
+/* STEP 08: manifest-driven album layout */
+.album-grid{grid-auto-flow:row}
+.album-loading{grid-column:1/-1;text-align:center;padding:30px 12px;color:#8d8176;font-size:13px}
+.album-item{min-width:0}
+.album-item[hidden]{display:none}
+.album-item .photo-placeholder{width:100%;min-height:150px}
+.album-item.memory-large .photo-placeholder{min-height:280px}
+@media(max-width:640px){
+ .album-item .photo-placeholder{min-height:110px}
+ .album-item.memory-large .photo-placeholder{min-height:220px}
+}
