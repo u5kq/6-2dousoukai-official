@@ -93,52 +93,7 @@ loadAlbum();
 (function(){const navLinks=[...document.querySelectorAll('.nav a')];const sections=navLinks.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(!entry.isIntersecting)return;navLinks.forEach(link=>{const active=link.getAttribute('href')==='#'+entry.target.id;if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')})})},{rootMargin:'-22% 0px -65% 0px',threshold:0});sections.forEach(section=>observer.observe(section))}document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav?.classList.contains('open')){nav.classList.remove('open');toggle?.setAttribute('aria-expanded','false');if(toggle){toggle.textContent='☰';toggle.setAttribute('aria-label','メニューを開く');toggle.focus()}}})})();
 /* STEP 09: polished anchor transitions and card reveal */
 (function(){const links=[...document.querySelectorAll('a[href^="#"]')];links.forEach(link=>link.addEventListener('click',event=>{const target=document.querySelector(link.getAttribute('href'));if(!target)return;event.preventDefault();target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});history.replaceState(null,'',link.getAttribute('href'))}));const cards=[...document.querySelectorAll('.album-item,.event-ticket,.rsvp-placeholder')];if(!('IntersectionObserver'in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('detail-visible');observer.unobserve(entry.target)}})},{threshold:.12});cards.forEach(card=>{card.classList.add('detail-reveal');observer.observe(card)})})();
-/* STEP 10: load the official Google Form only after its embed URL is configured. */
-(function(){
-  const host=document.querySelector('#rsvp-form');
-  if(!host)return;
-  const formUrl=(host.dataset.formUrl||'').trim();
-  if(!formUrl)return;
-  let parsed;
-  try{parsed=new URL(formUrl)}catch{return}
-  if(parsed.protocol!=='https:'||!['docs.google.com','forms.google.com'].includes(parsed.hostname))return;
-  const frame=document.createElement('iframe');
-  frame.className='rsvp-google-frame';
-  frame.src=formUrl;
-  frame.title='6年2組 同窓会 出欠回答フォーム';
-  frame.loading='eager';
-  frame.referrerPolicy='strict-origin-when-cross-origin';
-  frame.setAttribute('frameborder','0');
-  frame.setAttribute('marginheight','0');
-  frame.setAttribute('marginwidth','0');
-  frame.setAttribute('scrolling','yes');
-  frame.style.display='block';
-  frame.style.width='100%';
-  frame.style.maxWidth='100%';
-  frame.style.height=Math.max(900,Math.min(1600,Number(host.dataset.formHeight)||1100))+'px';
-  frame.style.border='0';
-  const heading=document.createElement('div');
-  heading.className='rsvp-form-heading';
-  const copy=document.createElement('div');
-  copy.className='rsvp-form-heading-copy';
-  const title=document.createElement('strong');
-  title.textContent='出欠回答フォーム';
-  const note=document.createElement('small');
-  note.textContent='下のフォームに入力して送信してください';
-  const fallback=document.createElement('a');
-  fallback.href=formUrl.replace('?embedded=true','');
-  fallback.target='_blank';
-  fallback.rel='noopener noreferrer';
-  fallback.className='rsvp-form-direct-link';
-  fallback.textContent='フォームが表示されない場合はこちら';
-  copy.append(title,note,fallback);
-  const badge=document.createElement('span');
-  badge.className='rsvp-form-heading-badge';
-  badge.textContent='GOOGLE FORM';
-  heading.append(copy,badge);
-  host.hidden=false;
-  host.replaceChildren(heading,frame);
-})();
+
 
 /* PayPay checkout remains disabled until an adult organizer configures an approved official checkout URL. */
 (function(){
