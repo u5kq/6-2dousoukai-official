@@ -114,3 +114,24 @@ loadAlbum();
  link.textContent='PayPay公式決済ページへ進む';
  const arrow=document.createElement('span');arrow.textContent='↗';link.append(arrow);
 })();
+
+
+/* Payment timing selector: switch between advance and on-the-day instructions. */
+(function(){
+ const buttons=[...document.querySelectorAll('[data-payment-mode]')];
+ const screens=[...document.querySelectorAll('[data-payment-screen]')];
+ if(!buttons.length||!screens.length)return;
+ buttons.forEach(button=>button.addEventListener('click',()=>{
+  const mode=button.dataset.paymentMode;
+  buttons.forEach(item=>{
+   const active=item===button;
+   item.classList.toggle('is-active',active);
+   item.setAttribute('aria-pressed',String(active));
+  });
+  screens.forEach(screen=>{
+   const active=screen.dataset.paymentScreen===mode;
+   screen.hidden=!active;
+   screen.classList.toggle('is-selected',active);
+  });
+ }));
+})();
