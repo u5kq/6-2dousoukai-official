@@ -1,18 +1,18 @@
 const toggle=document.querySelector('.menu-toggle');const nav=document.querySelector('.nav');toggle?.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く');toggle.textContent=open?'×':'☰'});nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle?.setAttribute('aria-expanded','false');if(toggle){toggle.textContent='☰';toggle.setAttribute('aria-label','メニューを開く')}}));
-const albumItems=[...document.querySelectorAll('.album-item')];
+const albumGrid=document.querySelector('#album-grid');
 const filterButtons=[...document.querySelectorAll('.filter-chip')];
-filterButtons.forEach(button=>button.addEventListener('click',()=>{
- const filter=button.dataset.filter;
- filterButtons.forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active))});
- albumItems.forEach(item=>{item.hidden=filter!=='all'&&item.dataset.category!==filter});
-}));
 const viewer=document.querySelector('.photo-viewer');
 const viewerTitle=document.querySelector('#viewer-title');
-let currentPhoto=0;
-const visiblePhotos=()=>albumItems.filter(item=>!item.hidden);
 const viewerPhoto=viewer?.querySelector('.viewer-photo');
 const viewerFallback=viewer?.querySelector('.viewer-fallback');
 const viewerCaption=viewer?.querySelector('.viewer-caption');
+let albumItems=[];
+let currentPhoto=0;
+let activeFilter='all';
+const visiblePhotos=()=>albumItems.filter(item=>!item.hidden);
+function applyAlbumFilter(){
+ albumItems.forEach(item=>{item.hidden=activeFilter!=='all'&&item.dataset.category!==activeFilter});
+}
 function showPhoto(index){
  const items=visiblePhotos();if(!items.length)return;
  currentPhoto=(index+items.length)%items.length;
@@ -20,32 +20,83 @@ function showPhoto(index){
  viewerTitle.textContent=item.dataset.title;
  const source=item.dataset.image;
  if(source){
-  viewerPhoto.src=source;
-  viewerPhoto.hidden=false;
-  viewerFallback.hidden=true;
-  viewerCaption.textContent=' ';
+  viewerPhoto.src=source;viewerPhoto.alt=item.dataset.alt||item.dataset.title;
+  viewerPhoto.hidden=false;viewerFallback.hidden=true;viewerCaption.textContent='';
  }else{
-  viewerPhoto.removeAttribute('src');
-  viewerPhoto.hidden=true;
-  viewerFallback.hidden=false;
-  viewerCaption.textContent='掲載写真を準備中です';
+  viewerPhoto.removeAttribute('src');viewerPhoto.alt='';
+  viewerPhoto.hidden=true;viewerFallback.hidden=false;viewerCaption.textContent='掲載写真を準備中です';
  }
 }
-albumItems.forEach(item=>{
- const image=item.querySelector('.album-photo');
- if(image&&item.dataset.image){
-  image.src=item.dataset.image;
-  image.addEventListener('load',()=>{image.classList.add('is-loaded');image.parentElement.classList.add('has-photo')});
-  image.addEventListener('error',()=>{image.removeAttribute('src')});
- }
- item.addEventListener('click',()=>{const items=visiblePhotos();showPhoto(items.indexOf(item));viewer.hidden=false;document.body.classList.add('viewer-open');viewer.querySelector('.viewer-close').focus()});
-});
+function openPhoto(item){
+ showPhoto(visiblePhotos().indexOf(item));
+ viewer.hidden=false;document.body.classList.add('viewer-open');
+ viewer.querySelector('.viewer-close').focus();
+}
 function closeViewer(){viewer.hidden=true;document.body.classList.remove('viewer-open')}
+function makePhotoCard(photo,index){
+ const button=document.createElement('button');
+ button.type='button';button.className='memory-card album-item '+(index===0?'memory-large':'memory-small');
+ button.dataset.category=photo.category;button.dataset.title=photo.title;
+ button.dataset.image=photo.image||'';button.dataset.alt=photo.alt||photo.title;
+ button.setAttribute('aria-label',photo.title+'を拡大');
+ const art=document.createElement('div');art.className='photo-placeholder '+(photo.tone||'photo-group');
+ const icon=document.createElement('span');icon.textContent=photo.icon||'📷';
+ const label=document.createElement('small');label.textContent='PHOTO TO COME';
+ if(photo.image){
+  const image=document.createElement('img');image.className='album-photo';image.alt=photo.alt||photo.title;image.loading='lazy';
+  image.addEventListener('load',()=>{image.classList.add('is-loaded');art.classList.add('has-photo')});
+  image.addEventListener('error',()=>{image.removeAttribute('src')});
+  image.src=photo.image;art.append(image);
+ }
+ art.append(icon,label);
+ const caption=document.createElement('span');caption.textContent=photo.title;
+ button.append(art,caption);
+ button.addEventListener('click',()=>openPhoto(button));
+ return button;
+}
+async function loadAlbum(){
+ try{
+  const response=await fetch('./photos.json',{cache:'no-cache'});
+  if(!response.ok)throw new Error('Photo manifest unavailable');
+  const data=await response.json();
+  const photos=Array.isArray(data.photos)?data.photos:[];
+  albumGrid.replaceChildren();
+  albumItems=photos.map(makePhotoCard);
+  albumItems.forEach(item=>albumGrid.append(item));
+  applyAlbumFilter();
+  if(!albumItems.length){
+   const empty=document.createElement('p');empty.className='album-loading';empty.textContent='掲載できる写真を準備中です。';albumGrid.append(empty);
+  }
+ }catch(error){
+  albumGrid.replaceChildren();
+  const message=document.createElement('p');message.className='album-loading';message.textContent='写真アルバムを読み込めませんでした。時間をおいて再読み込みしてください。';albumGrid.append(message);
+ }
+}
+filterButtons.forEach(button=>button.addEventListener('click',()=>{
+ activeFilter=button.dataset.filter;
+ filterButtons.forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active))});
+ applyAlbumFilter();
+}));
 viewer?.querySelector('.viewer-close')?.addEventListener('click',closeViewer);
 viewer?.querySelector('.viewer-prev')?.addEventListener('click',()=>showPhoto(currentPhoto-1));
 viewer?.querySelector('.viewer-next')?.addEventListener('click',()=>showPhoto(currentPhoto+1));
 viewer?.addEventListener('click',event=>{if(event.target===viewer)closeViewer()});
-document.addEventListener('keydown',event=>{if(viewer?.hidden)return;if(event.key==='Escape')closeViewer();if(event.key==='ArrowLeft')showPhoto(currentPhoto-1);if(event.key==='ArrowRight')showPhoto(currentPhoto+1)});
+document.addEventListener('keydown',event=>{
+ if(viewer?.hidden)return;
+ if(event.key==='Escape')closeViewer();
+ if(event.key==='ArrowLeft')showPhoto(currentPhoto-1);
+ if(event.key==='ArrowRight')showPhoto(currentPhoto+1);
+});
+(function(){
+ let startX=0,startY=0;
+ const content=viewer?.querySelector('.viewer-content');
+ content?.addEventListener('touchstart',event=>{const touch=event.changedTouches[0];startX=touch.clientX;startY=touch.clientY},{passive:true});
+ content?.addEventListener('touchend',event=>{
+  const touch=event.changedTouches[0],dx=touch.clientX-startX,dy=touch.clientY-startY;
+  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25)showPhoto(currentPhoto+(dx<0?1:-1));
+ },{passive:true});
+})();
+loadAlbum();
 
 /* STEP 05: short, skippable opening screen */
 (function(){
