@@ -156,3 +156,34 @@ loadAlbum();
  update();
  window.setInterval(update,60000);
 })();
+
+
+/* Share tools and quick navigation */
+(function(){
+ const shareButton=document.querySelector('[data-share-site]');
+ const eventButton=document.querySelector('[data-copy-event]');
+ const feedback=document.querySelector('[data-copy-feedback]');
+ const pageUrl=window.location.href.split('#')[0];
+ const eventText='6年2組 同窓会\\n開催日：2027年3月31日（水）\\n集合時間：18:30予定\\n会場・参加費：決まり次第お知らせ\\n'+pageUrl;
+ async function copyText(value){
+  if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);return true}
+  const field=document.createElement('textarea');field.value=value;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();const ok=document.execCommand('copy');field.remove();return ok;
+ }
+ shareButton?.addEventListener('click',async()=>{
+  const payload={title:'6年2組 同窓会',text:'同窓会の案内はこちら',url:pageUrl};
+  try{
+   if(navigator.share)await navigator.share(payload);
+   else{await copyText(pageUrl);shareButton.dataset.done='true';shareButton.lastChild.textContent=' URLをコピーしました';}
+  }catch(error){if(error.name!=='AbortError'){try{await copyText(pageUrl);shareButton.lastChild.textContent=' URLをコピーしました'}catch{shareButton.lastChild.textContent=' コピーできませんでした'}}}
+ });
+ eventButton?.addEventListener('click',async()=>{
+  try{const ok=await copyText(eventText);if(feedback)feedback.textContent=ok?'開催日時と案内URLをコピーしました':'コピーできませんでした';}
+  catch{if(feedback)feedback.textContent='コピーできませんでした';}
+ });
+ const topButton=document.createElement('button');
+ topButton.type='button';topButton.className='back-to-top';topButton.setAttribute('aria-label','ページ上部へ戻る');topButton.innerHTML='<span aria-hidden="true">↑</span><small>TOP</small>';
+ topButton.addEventListener('click',()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+ document.body.append(topButton);
+ const updateTop=()=>topButton.classList.toggle('is-visible',window.scrollY>420);
+ window.addEventListener('scroll',updateTop,{passive:true});updateTop();
+})();
