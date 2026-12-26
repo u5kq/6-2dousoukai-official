@@ -46,3 +46,14 @@ body.viewer-open{overflow:hidden}
 .nav a,.brand{transition:opacity .2s ease}
 .nav a:active,.brand:active{opacity:.6}
 @media(prefers-reduced-motion:reduce){.opening-screen{display:none}.reveal-on-scroll{opacity:1;transform:none;transition:none}.opening-inner{animation:none}}
+
+
+/* STEP 05 refinement: smooth, lightweight entrance */
+.opening-screen{will-change:opacity}
+.opening-inner{will-change:transform,opacity}
+.hero .eyebrow{animation:hero-fade-up .55s .12s both}
+.hero h1{animation:hero-fade-up .65s .2s both}
+.hero-copy{animation:hero-fade-up .6s .3s both}
+.hero .primary-button{animation:hero-fade-up .6s .4s both}
+@keyframes hero-fade-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.hero .eyebrow,.hero h1,.hero-copy,.hero .primary-button{animation:none}}
