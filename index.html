@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" href="./assets/toyo-chan.png">
   <link rel="apple-touch-icon" href="./assets/toyo-chan.png">
   <link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="./refresh.css?v=20261226-5">
+  <link rel="stylesheet" href="./refresh.css?v=20261226-6">
 </head>
 <body>
   <div class="paper-texture"></div>
@@ -63,15 +63,29 @@
       <div class="event-card event-ticket">
         <div class="ticket-date"><strong>2027<span>.</span>03<span>.</span>31</strong></div>
         <div class="ticket-details">
+          <div class="event-row"><span>開催日</span><strong>2027年3月31日（水）</strong></div>
           <div class="event-row"><span>集合時間</span><strong>18:30予定</strong></div>
-          <div class="event-row"><span>集合場所</span><strong>詳細は参加者向けに案内</strong></div>
+          <div class="event-row"><span>会場</span><strong>未定（決まり次第お知らせ）</strong></div>
           <div class="event-row"><span>内容</span><strong>集合後、食事会を予定</strong></div>
-          <div class="event-row"><span>参加費</span><strong>調整中</strong></div>
         </div>
       </div>
-      <div class="event-info-strip"><span>開催日 <b>2027年3月31日（水）</b></span><span>集合 <b>18:30予定</b></span><span>内容 <b>集合後に食事会</b></span></div>
-      <div class="event-countdown" aria-live="off"><span class="countdown-label">COUNTDOWN</span><strong id="event-countdown-value">開催日まで --日</strong><small id="event-countdown-note">2027年3月31日（水） 18:30予定</small></div><div class="event-actions"><button class="utility-button" type="button" data-copy-event>開催日時をコピー <span aria-hidden="true">▣</span></button><span class="utility-feedback" data-copy-feedback role="status" aria-live="polite"></span></div>
-      <p class="event-footnote">会場・参加費などの詳細は、決まり次第このページでお知らせします。</p>
+      <div class="event-info-strip"><span>開催日 <b>2027年3月31日（水）</b></span><span>集合 <b>18:30予定</b></span><span>会場 <b>未定</b></span></div>
+      <div class="event-countdown" aria-live="off"><span class="countdown-label">COUNTDOWN</span><strong id="event-countdown-value">開催日まで --日</strong><small id="event-countdown-note">2027年3月31日（水） 18:30予定</small></div>
+      <div class="event-actions">
+        <a class="utility-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=6%E5%B9%B42%E7%B5%84%20%E5%90%8C%E7%AA%93%E4%BC%9A&amp;dates=20270331/20270401&amp;details=集合時間：18%3A30予定%0A会場：決まり次第お知らせ" target="_blank" rel="noopener noreferrer">Googleカレンダーに登録 ↗</a>
+        <button class="utility-button" type="button" data-download-calendar>Appleカレンダー等に登録 ↓</button>
+        <button class="utility-button" type="button" data-copy-event>開催情報をコピー ▣</button>
+        <span class="utility-feedback" data-copy-feedback role="status" aria-live="polite"></span>
+      </div>
+      <div class="event-flow">
+        <h3>当日の流れ（予定）</h3>
+        <ol class="event-timeline">
+          <li><span class="event-flow-time">18:30</span><div><strong>集合・受付</strong><small>集合場所は決まり次第お知らせします。</small></div></li>
+          <li><span class="event-flow-time">その後</span><div><strong>みんなで食事会</strong><small>会場・開始時刻などの詳細は調整中です。</small></div></li>
+          <li><span class="event-flow-time">終了時</span><div><strong>解散</strong><small>終了時刻は未定です。</small></div></li>
+        </ol>
+      </div>
+      <p class="event-footnote">※集合時間・当日の流れは現時点の予定です。会場・住所・詳細な時刻は、決まり次第更新します。</p>
     </section>
     <section class="rsvp section-wrap rsvp-redesign" id="rsvp">
       <div class="rsvp-heading"><span class="mini-kicker">ATTENDANCE</span><h2>出欠回答</h2><p>当日の参加についてお知らせください。</p></div>
@@ -92,26 +106,37 @@
       <div class="payment-board" data-checkout-url="">
         <div class="payment-total">
           <span>参加費（お一人）</span>
-          <strong>未定</strong>
+          <strong>未確定</strong>
+          <small>金額が決まり次第、税込金額を掲載します。</small>
         </div>
+        <div class="payment-status-line payment-status-pending"><span class="payment-status-dot"></span><b>正式な決済方法を確認中</b></div>
         <div class="payment-mode-switch" role="group" aria-label="支払い方法">
           <button class="payment-mode-button is-active" type="button" data-payment-mode="prepay" aria-pressed="true">
-            <span>01</span><b>事前払い</b><small>PayPay</small>
+            <span>01</span><b>事前払い</b><small>方法確認中</small>
           </button>
           <button class="payment-mode-button" type="button" data-payment-mode="onsite" aria-pressed="false">
-            <span>02</span><b>当日払い</b><small>会場でPayPay</small>
+            <span>02</span><b>当日払い</b><small>方法確認中</small>
           </button>
         </div>
         <div class="payment-screen is-selected" data-payment-screen="prepay">
-          <div class="payment-status-line"><span class="payment-status-dot"></span><b>受付準備中</b></div>
-          <p class="payment-brief">正式な決済ページの準備ができ次第、事前払いを開始します。</p>
-          <a class="payment-checkout-link" id="payment-checkout-link" href="#" aria-disabled="true" tabindex="-1">受付開始までお待ちください</a>
+          <div class="payment-status-line"><span class="payment-status-dot"></span><b>事前払い：準備中</b></div>
+          <p class="payment-brief">正式な決済サービスの利用が確認できるまで、送金・決済の受付は行いません。受付開始後、このページに公式手順を掲載します。</p>
+          <a class="payment-checkout-link" id="payment-checkout-link" href="#" aria-disabled="true" tabindex="-1">正式な受付開始までお待ちください</a>
         </div>
         <div class="payment-screen" data-payment-screen="onsite" hidden>
-          <div class="payment-status-line"><span class="payment-status-dot"></span><b>当日受付・準備中</b></div>
-          <p class="payment-brief">当日、会場の受付で参加者名と金額を確認し、案内に沿ってPayPayでお支払いください。</p>
+          <div class="payment-status-line"><span class="payment-status-dot"></span><b>当日払い：準備中</b></div>
+          <p class="payment-brief">会場での支払い可否・対応方法を確認中です。会場と方法が確定するまでは、当日払いも受け付けていません。</p>
         </div>
-        <p class="payment-parent-brief">未成年の方は保護者と相談のうえ、お支払いください。保護者による代理決済も可能です。</p>
+        <div class="payment-steps">
+          <h3>お支払いの流れ</h3>
+          <ol>
+            <li><b>① 金額と期限を確認</b><span>確定後、このページと参加者向け連絡でお知らせします。</span></li>
+            <li><b>② 案内された正式な方法で支払う</b><span>個人間送金や、個人のQRコードへの送金は行わないでください。</span></li>
+            <li><b>③ 支払い確認を待つ</b><span>確認方法・連絡先は受付開始前に案内します。取引画面の画像を公開の場へ投稿しないでください。</span></li>
+          </ol>
+        </div>
+        <div class="payment-parent-brief"><strong>保護者による代理決済について</strong><br>未成年の方は、必ず保護者と相談してください。保護者自身が利用できる正式な決済方法で代理支払いできるよう、対応方法を確認して案内します。子ども本人にアカウント作成・チャージ・ログイン情報の共有を求めません。</div>
+        <p class="payment-safety-note">※参加費・支払期限・決済方法・確認方法はすべて未確定です。確定前に支払いを求めることはありません。</p>
       </div>
     </section>
     <section class="info-section section-wrap contact-section" id="contact">
