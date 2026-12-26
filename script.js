@@ -135,3 +135,24 @@ loadAlbum();
   });
  }));
 })();
+
+
+/* Live countdown to the announced reunion date (Japan local time). */
+(function(){
+ const output=document.querySelector('#event-countdown-value');
+ if(!output)return;
+ const target=new Date('2027-03-31T18:30:00+09:00');
+ const note=document.querySelector('#event-countdown-note');
+ const update=()=>{
+  const diff=target.getTime()-Date.now();
+  if(diff<=0){
+   output.textContent='開催日になりました';
+   if(note)note.textContent='当日の案内をご確認ください';
+   return;
+  }
+  const days=Math.ceil(diff/86400000);
+  output.textContent='開催日まで あと'+days+'日';
+ };
+ update();
+ window.setInterval(update,60000);
+})();
