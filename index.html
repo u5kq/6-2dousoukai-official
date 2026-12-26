@@ -38,13 +38,24 @@
     <section class="memories section-wrap" id="memories">
       <div class="section-label">OUR MEMORIES</div>
       <h2>あの日の、わたしたち。</h2>
-      <p class="section-lead">写真は準備中です。掲載許可を確認できた写真から、少しずつ追加します。</p>
-      <div class="memory-grid">
-        <div class="memory-card memory-large"><div class="photo-placeholder">📷</div><span>みんなの集合写真</span></div>
-        <div class="memory-card memory-small"><div class="photo-placeholder">🌸</div><span>学校での思い出</span></div>
-        <div class="memory-card memory-small"><div class="photo-placeholder">✏️</div><span>行事・日常の一コマ</span></div>
+      <p class="section-lead">写真をタップすると大きく表示できます。実際の写真は、掲載許可を確認してから追加します。</p>
+      <div class="album-filters" role="group" aria-label="写真カテゴリー">
+        <button class="filter-chip active" type="button" data-filter="all" aria-pressed="true">ぜんぶ</button>
+        <button class="filter-chip" type="button" data-filter="school" aria-pressed="false">学校生活</button>
+        <button class="filter-chip" type="button" data-filter="event" aria-pressed="false">行事</button>
+        <button class="filter-chip" type="button" data-filter="friends" aria-pressed="false">みんな</button>
+      </div>
+      <div class="memory-grid album-grid">
+        <button class="memory-card memory-large album-item" type="button" data-category="friends" data-title="みんなの集合写真" aria-label="みんなの集合写真を拡大"><div class="photo-placeholder photo-group"><span>📷</span><small>PHOTO TO COME</small></div><span>みんなの集合写真</span></button>
+        <button class="memory-card memory-small album-item" type="button" data-category="school" data-title="学校での思い出" aria-label="学校での思い出を拡大"><div class="photo-placeholder photo-school"><span>🌸</span><small>PHOTO TO COME</small></div><span>学校での思い出</span></button>
+        <button class="memory-card memory-small album-item" type="button" data-category="event" data-title="行事・日常の一コマ" aria-label="行事・日常の一コマを拡大"><div class="photo-placeholder photo-event"><span>✏️</span><small>PHOTO TO COME</small></div><span>行事・日常の一コマ</span></button>
       </div>
       <p class="privacy-note">※写真は、写っている人の掲載許可を確認してから公開します。</p>
+      <div class="photo-viewer" hidden role="dialog" aria-modal="true" aria-labelledby="viewer-title">
+        <button class="viewer-close" type="button" aria-label="閉じる">×</button><button class="viewer-arrow viewer-prev" type="button" aria-label="前の写真">‹</button>
+        <div class="viewer-content"><div class="viewer-art">📷</div><h3 id="viewer-title">写真</h3><p>掲載写真を準備中です</p></div>
+        <button class="viewer-arrow viewer-next" type="button" aria-label="次の写真">›</button>
+      </div>
     </section>
 
     <section class="event section-wrap" id="event">
