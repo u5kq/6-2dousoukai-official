@@ -90,13 +90,17 @@
       <div class="rsvp-form-shell" id="rsvp-form" data-form-url="" data-form-height="900" hidden></div>
     </section>
     <section class="info-section section-wrap payment-section payment-redesign" id="payment">
-      <div class="payment-heading"><span class="mini-kicker">PAYPAY ONLY</span><h2>参加費・お支払い</h2><p>お支払い方法はPayPayに統一する予定です。</p></div>
+      <div class="payment-heading"><span class="mini-kicker">PAYMENT GUIDE</span><h2>参加費・お支払い</h2><p>事前にPayPayで支払う方法と、当日に会場で支払う方法を選べます。</p></div>
       <div class="payment-board" data-checkout-url="">
         <div class="payment-board-top"><span>CLASS 6-2 / REUNION</span><span>PAYPAY PAYMENT</span></div>
         <div class="payment-total"><span>お一人あたりの参加費</span><strong>未定</strong><small>金額・内訳が決まり次第、受付を開始します</small></div>
+        <div class="payment-mode-switch" role="group" aria-label="支払いタイミング">
+          <button class="payment-mode-button is-active" type="button" data-payment-mode="prepay" aria-pressed="true"><span>01</span><b>事前に支払う</b><small>PayPay</small></button>
+          <button class="payment-mode-button" type="button" data-payment-mode="onsite" aria-pressed="false"><span>02</span><b>当日に支払う</b><small>会場でPayPay</small></button>
+        </div>
         <div class="payment-alert"><span class="payment-alert-icon">!</span><p><strong>PayPay決済の受付はまだ開始していません。</strong><br>幹事側の大人が利用条件・契約・審査を確認し、安全な決済方法を準備してから公開します。</p></div>
         <div class="payment-methods payment-methods-single">
-          <article class="payment-method payment-online">
+          <article class="payment-method payment-online payment-screen is-selected" data-payment-screen="prepay">
             <div class="method-top"><span class="method-icon">P</span><span class="method-state">受付準備中</span></div>
             <h3>PayPayで支払う</h3>
             <p>正式な決済ページが準備できたら、ここからPayPay決済へ進めるようにします。</p>
@@ -108,6 +112,19 @@
             </ul>
             <a class="payment-checkout-link" id="payment-checkout-link" href="#" aria-disabled="true" tabindex="-1">PayPay決済の受付開始までお待ちください <span>→</span></a>
             <div class="method-foot">PAYPAY ONLY <b>NOT OPEN</b></div>
+          </article>
+          <article class="payment-method payment-day payment-screen" data-payment-screen="onsite" hidden>
+            <div class="method-top"><span class="method-icon">当</span><span class="method-state">当日受付・準備中</span></div>
+            <h3>当日に会場で支払う</h3>
+            <p>事前決済をせず、同窓会当日に会場でPayPay決済する方法です。会場で成人の受付担当者が案内します。</p>
+            <div class="onsite-payment-steps">
+              <div><i>01</i><span><b>受付で名前を伝える</b><small>参加者名と人数を確認</small></span></div>
+              <div><i>02</i><span><b>金額を一緒に確認</b><small>参加費・支払状況を照合</small></span></div>
+              <div><i>03</i><span><b>公式決済画面で支払う</b><small>成人担当者の案内に従う</small></span></div>
+              <div><i>04</i><span><b>受付完了を確認</b><small>担当者が入金記録を確認</small></span></div>
+            </div>
+            <div class="onsite-note"><b>当日払いの注意</b><span>個人アカウントへの送金や、知らない人が提示するQRコードは使いません。正式な決済方法が確定するまでは受付を開始しません。</span></div>
+            <div class="method-foot">PAYPAY ONLY <b>ON THE DAY</b></div>
           </article>
         </div>
         <div class="payment-parent-note">
