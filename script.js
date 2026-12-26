@@ -105,7 +105,7 @@ loadAlbum();
  const opening=document.createElement('div');
  opening.className='opening-screen';
  opening.setAttribute('aria-hidden','true');
- opening.innerHTML='<div class="opening-inner"><div class="opening-mark">6-2</div><h1 class="opening-title">6年2組<br><span>同窓会</span></h1></div>';
+ opening.innerHTML='<div class="opening-inner"><img class="opening-mascot" src="./assets/toyo-chan.png" alt=""><h1 class="opening-title">6年2組<br><span>同窓会</span></h1></div>';
  document.body.appendChild(opening);
  let dismissed=false;
  const dismiss=()=>{
