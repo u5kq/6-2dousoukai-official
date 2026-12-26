@@ -68,35 +68,53 @@
     </section>
     <section class="rsvp section-wrap" id="rsvp">
       <h2>出欠回答</h2>
-      <p>回答フォームは準備中です。</p>
-      <div class="rsvp-form-shell" id="rsvp-form" data-form-url="" data-form-height="900">
-        <div class="rsvp-placeholder" id="rsvp-placeholder">
-          <span class="rsvp-placeholder-mark">✓</span>
-          <strong>出欠回答フォーム</strong>
-          <span>受付開始までお待ちください</span>
+      <div class="rsvp-panel">
+        <div class="rsvp-panel-top"><span class="rsvp-mark">6-2</span><span class="rsvp-state">受付準備中</span></div>
+        <div class="rsvp-panel-copy">
+          <strong>出欠回答</strong>
+          <p>回答フォームは現在準備中です。</p>
         </div>
+        <div class="rsvp-actions">
+          <button class="rsvp-submit" type="button" disabled>回答フォーム準備中 <span>→</span></button>
+        </div>
+        <div class="rsvp-panel-foot"><span>回答締切：未定</span><span>回答変更：送信後の編集リンク</span></div>
       </div>
-      <p class="rsvp-privacy">回答内容は公開されません。回答の変更は送信完了後に表示される編集用リンクから行う予定です。</p>
+      <p class="rsvp-privacy">回答内容は公開されません。</p>
+      <div class="rsvp-form-shell" id="rsvp-form" data-form-url="" data-form-height="900" hidden></div>
     </section>
     <section class="info-section section-wrap payment-section" id="payment">
       <h2>支払い</h2>
-      <div class="info-paper">
+      <div class="info-paper payment-paper">
         <span class="info-icon">￥</span>
-        <p class="info-status">支払い方法・金額は準備中です。</p>
-        <p class="info-detail">正式な案内が掲載されるまで、送金はしないでください。</p>
+        <p class="info-status">参加費・支払い方法</p>
+        <p class="info-detail">金額・支払い方法は決まり次第お知らせします。</p>
+        <div class="payment-summary"><span>参加費</span><strong>未定</strong></div>
+        <button class="payment-button" type="button" disabled>支払い案内準備中 <span>→</span></button>
       </div>
     </section>
     <section class="info-section section-wrap contact-section" id="contact">
       <h2>連絡先</h2>
-      <div class="info-paper">
+      <div class="info-paper contact-paper">
         <span class="info-icon">✉</span>
-        <p class="info-status">連絡先は準備中です。</p>
-        <p class="info-detail">問い合わせ方法が決まり次第、ここに掲載します。</p>
+        <p class="info-status">お問い合わせ</p>
+        <p class="info-detail">連絡先は決まり次第、こちらに掲載します。</p>
+        <div class="contact-line"><span>連絡方法</span><strong>準備中</strong></div>
       </div>
     </section>
   </main>
-  <footer class="footer">
-    <strong>6年2組 同窓会</strong>
+  <footer class="footer footer-premium">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <a class="footer-brand" href="#home" aria-label="ページ上部へ"><span class="footer-brand-mark">6-2</span><strong>6年2組 同窓会</strong></a>
+        <a class="footer-top-link" href="#home">ページ上部へ ↑</a>
+      </div>
+      <div class="footer-rule"></div>
+      <nav class="footer-nav" aria-label="フッターメニュー">
+        <a href="#memories">思い出</a><a href="#event">開催案内</a><a href="#rsvp">出欠回答</a><a href="#payment">支払い</a><a href="#contact">連絡先</a>
+      </nav>
+      <div class="footer-bottom"><span>6年2組 同窓会</span><small>© 2026 6年2組 同窓会</small></div>
+    </div>
+    <div class="footer-decoration" aria-hidden="true"><span>6</span><i>✳</i><span>2</span></div>
   </footer>
   <script src="./script.js"></script>
 </body>
