@@ -390,3 +390,40 @@ body{letter-spacing:.015em}
 @media(prefers-reduced-motion:reduce){
  .album-photo,.contact-method-card,.payment-mode-button{transition:none!important}
 }
+
+
+/* RSVP EMBED — framed form card; Google iframe content remains provider-styled */
+.rsvp-form-shell{
+ max-width:760px!important;
+ margin:24px auto 0!important;
+ padding:0!important;
+ border:1px solid #eadfd2!important;
+ border-radius:22px!important;
+ background:linear-gradient(145deg,#fffdf9,#fff8f0)!important;
+ box-shadow:0 18px 42px rgba(76,55,38,.09)!important;
+ overflow:hidden!important;
+}
+.rsvp-form-heading{
+ display:flex;align-items:center;justify-content:space-between;gap:14px;
+ padding:19px 24px;
+ border-bottom:1px solid #eee4d9;
+ background:linear-gradient(105deg,#f9e9e7 0%,#fff4e2 58%,#eff4eb 100%);
+}
+.rsvp-form-heading-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.rsvp-form-heading-copy strong{color:#4b4038;font-size:15px;font-weight:900;letter-spacing:.04em}
+.rsvp-form-heading-copy small{color:#89796c;font-size:10px;line-height:1.7}
+.rsvp-form-heading-badge{
+ flex:none;padding:7px 11px;border:1px solid #e5d6c8;border-radius:999px;
+ background:#fffdf9;color:#8e6e65;font-size:9px;font-weight:850;letter-spacing:.08em;
+}
+.rsvp-google-frame{
+ display:block;width:100%;max-width:100%;min-height:900px;
+ border:0!important;border-radius:0!important;background:#fff;
+}
+@media(max-width:760px){
+ .rsvp-form-shell{margin:17px auto 0!important;border-radius:17px!important}
+ .rsvp-form-heading{align-items:flex-start;padding:15px 16px;gap:8px}
+ .rsvp-form-heading-copy strong{font-size:13px}
+ .rsvp-form-heading-copy small{font-size:9px}
+ .rsvp-form-heading-badge{padding:6px 8px;font-size:8px}
+}
