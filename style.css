@@ -268,3 +268,41 @@ body{background:#fff8ed}
 .detail-reveal{opacity:0;transform:translateY(16px) scale(.985);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
 .detail-reveal.detail-visible{opacity:1;transform:translateY(0) scale(1)}
 @media(prefers-reduced-motion:reduce){.detail-reveal{opacity:1;transform:none;transition:none}}
+
+
+/* Clean information-first redesign */
+.skip-link{display:none!important}
+.brand{gap:12px}
+.brand-name{font:600 13px 'Kiwi Maru',sans-serif;letter-spacing:0}
+.hero-topline,.hero-bottomline,.hero-art-caption,.hero-stamp,.hero-polaroid>span,
+.hero-copy-block .eyebrow,.intro-index,.intro-side-note,.section-label,
+.event-index,.ticket-top,.ticket-bottom{display:none!important}
+.hero-editorial{min-height:min(700px,calc(100svh - 74px));}
+.hero-copy-block{padding:24px 0}
+.hero-editorial h1{margin:0 0 30px}
+.hero-editorial .primary-button{margin-top:4px}
+.hero-art{min-height:280px}
+.memories{margin-top:0}
+.memories h2,.event-heading h2,.rsvp h2,.info-section h2{margin-top:0}
+.section-lead{display:none}
+.event-heading{display:block}
+.event-ticket{margin-top:22px}
+.ticket-date>span{display:none}
+.ticket-date strong{letter-spacing:.02em}
+.event-ticket .event-row{grid-template-columns:100px 1fr}
+.rsvp>p{margin-bottom:16px}
+.info-section{padding-top:50px;padding-bottom:60px}
+.info-section h2{font-size:clamp(28px,5vw,40px);margin-bottom:22px}
+.info-paper{max-width:740px;margin:0 auto;background:#fffdf8;border:1px solid #e9ddcc;border-radius:8px;padding:30px;box-shadow:8px 9px 0 #f2e3d2;position:relative;text-align:center}
+.info-icon{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 16px;border-radius:18px;background:#ffdf72;border:1.5px solid var(--ink);font:900 24px Nunito,sans-serif;transform:rotate(-6deg)}
+.contact-section .info-icon{background:#f7c8d5}
+.info-status{font-size:16px;font-weight:600;margin:0 0 8px}
+.info-detail{font-size:12px;color:#82766c;margin:0}
+.footer{padding:34px 20px calc(30px + env(safe-area-inset-bottom))}
+@media(max-width:760px){
+ .hero-editorial{min-height:calc(100svh - 62px);padding:24px 22px 20px}
+ .hero-art{height:clamp(210px,55vw,300px);min-height:0}
+ .hero-editorial h1{font-size:clamp(60px,16vw,94px)}
+ .event-ticket .event-row{grid-template-columns:78px 1fr}
+ .info-paper{padding:26px 18px}
+}
