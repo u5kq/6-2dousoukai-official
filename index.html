@@ -29,14 +29,18 @@
       <div class="hero-sticker sticker-one">✿</div><div class="hero-sticker sticker-two">★</div>
       <div class="hero-layout">
         <div class="hero-copy-block">
+          <span class="hero-eyebrow">CLASS 6-2 · REUNION 2027</span>
           <h1>6年2組<br><span>同窓会</span></h1>
+          <p class="hero-lead">あの日の思い出を、もう一度。</p>
           <a class="primary-button" href="#event">開催案内を見る <span>↗</span></a>
+          <div class="hero-date-chip"><span>DATE</span><strong>2027.03.31</strong><i>開催予定</i></div>
         </div>
         <div class="hero-art hero-mascot-wrap" aria-hidden="true"><img class="hero-mascot" src="./assets/toyo-chan.png" alt=""></div>
       </div>
     </section>
     <section class="memories section-wrap" id="memories">
-      <h2>思い出の写真</h2>
+      <div class="section-heading-row"><div><span class="mini-kicker">OUR MEMORIES</span><h2>思い出の写真</h2></div><p class="section-side-note">CLASS 6-2<br>PHOTO ALBUM</p></div>
+      <p class="section-description">学校生活や行事、みんなで過ごしたまちの風景をまとめています。</p>
       <div class="album-filters" role="group" aria-label="写真カテゴリー">
         <button class="filter-chip active" type="button" data-filter="all" aria-pressed="true">すべて</button>
         <button class="filter-chip" type="button" data-filter="school" aria-pressed="false">学校生活</button>
@@ -64,7 +68,8 @@
           <div class="event-row"><span>参加費</span><strong>調整中</strong></div>
         </div>
       </div>
-      <p class="event-footnote">開催内容は確定後に更新します。</p>
+      <div class="event-info-strip"><span>開催日 <b>2027年3月31日（水）</b></span><span>集合 <b>18:30予定</b></span><span>内容 <b>集合後に食事会</b></span></div>
+      <p class="event-footnote">会場・参加費などの詳細は、決まり次第このページでお知らせします。</p>
     </section>
     <section class="rsvp section-wrap rsvp-redesign" id="rsvp">
       <div class="rsvp-heading"><span class="mini-kicker">ATTENDANCE</span><h2>出欠回答</h2><p>当日の参加についてお知らせください。</p></div>
@@ -81,19 +86,49 @@
         <div class="rsvp-panel-foot"><span>回答締切 <b>未定</b></span><span>回答方法 <b>Googleフォーム</b></span></div>
       </div>
       <div class="rsvp-notes"><span>🔒</span><p>回答内容は一般公開されません。管理に必要な担当者のみが確認します。</p></div>
+      <div class="rsvp-detail-row"><div><b>回答の変更</b><span>送信完了画面の編集リンクから変更できます。</span></div><div><b>回答締切</b><span>決まり次第、このページで案内します。</span></div></div>
       <div class="rsvp-form-shell" id="rsvp-form" data-form-url="" data-form-height="900" hidden></div>
     </section>
     <section class="info-section section-wrap payment-section payment-redesign" id="payment">
-      <div class="payment-heading"><span class="mini-kicker">PARTICIPATION FEE</span><h2>参加費・お支払い</h2><p>参加費とお支払い方法のご案内です。</p></div>
+      <div class="payment-heading"><span class="mini-kicker">PARTICIPATION FEE</span><h2>参加費・お支払い</h2><p>参加費の確認からお支払い完了まで、こちらで案内します。</p></div>
       <div class="payment-board">
-        <div class="payment-board-top"><span>CLASS 6-2 / REUNION</span><span>FEE INFORMATION</span></div>
-        <div class="payment-total"><span>参加費</span><strong>未定</strong><small>金額は確定後に掲載します</small></div>
+        <div class="payment-board-top"><span>CLASS 6-2 / REUNION</span><span>PAYMENT GUIDE</span></div>
+        <div class="payment-total"><span>お一人あたりの参加費</span><strong>未定</strong><small>金額・内訳が確定してから受付を開始します</small></div>
+        <div class="payment-alert"><span class="payment-alert-icon">!</span><p><strong>現在、オンライン決済は受付準備中です。</strong><br>金額・決済方法・受付期間が決まり次第、このページを更新します。</p></div>
         <div class="payment-methods">
-          <article class="payment-method payment-online"><div class="method-top"><span class="method-icon">↗</span><span class="method-state">準備中</span></div><h3>オンライン支払い</h3><p>利用する決済方法・受付期間などを、決定後にご案内します。</p><div class="method-foot">ONLINE PAYMENT <b>COMING SOON</b></div></article>
-          <article class="payment-method payment-onsite"><div class="method-top"><span class="method-icon">¥</span><span class="method-state">準備中</span></div><h3>当日のお支払い</h3><p>当日会場でのお支払い方法を、決定後にご案内します。</p><div class="method-foot">ON-SITE PAYMENT <b>COMING SOON</b></div></article>
+          <article class="payment-method payment-online">
+            <div class="method-top"><span class="method-icon">↗</span><span class="method-state">受付準備中</span></div>
+            <h3>オンライン支払い</h3>
+            <p>スマートフォンから外部の決済ページへ進み、安全な決済サービス上でお支払いいただく予定です。</p>
+            <ul class="payment-feature-list"><li>決済サービス側で支払い情報を入力</li><li>支払い完了画面・控えを確認</li><li>このサイトではカード情報を保存しません</li></ul>
+            <a class="payment-checkout-link" id="payment-checkout-link" href="#" aria-disabled="true" tabindex="-1">オンライン決済は準備中 <span>→</span></a>
+            <div class="method-foot">ONLINE PAYMENT <b>NOT OPEN</b></div>
+          </article>
+          <article class="payment-method payment-onsite">
+            <div class="method-top"><span class="method-icon">¥</span><span class="method-state">詳細調整中</span></div>
+            <h3>当日のお支払い</h3>
+            <p>オンライン決済を利用しない場合は、当日会場でのお支払い方法をご案内します。</p>
+            <ul class="payment-feature-list"><li>受付場所・支払い方法を事前に案内</li><li>お釣りなどの詳細も掲載予定</li><li>当日の案内に沿ってお支払い</li></ul>
+            <div class="payment-method-note">会場・受付方法が決まり次第更新</div>
+            <div class="method-foot">ON-SITE PAYMENT <b>COMING SOON</b></div>
+          </article>
         </div>
-        <div class="payment-flow"><div class="payment-flow-title">お支払いの流れ</div><div class="payment-steps"><div><i>01</i><b>参加費を確認</b><small>金額の案内を確認</small></div><span>→</span><div><i>02</i><b>方法を選択</b><small>オンライン／当日</small></div><span>→</span><div><i>03</i><b>お支払い</b><small>案内に沿って完了</small></div></div></div>
-        <div class="payment-board-bottom"><span>お支払い受付はまだ開始していません。</span><b>NOT OPEN</b></div>
+        <div class="payment-flow">
+          <div class="payment-flow-title">オンライン支払いの流れ</div>
+          <div class="payment-steps">
+            <div><i>01</i><b>参加費を確認</b><small>金額・期限を確認</small></div><span>→</span>
+            <div><i>02</i><b>決済ページへ</b><small>外部サービスで入力</small></div><span>→</span>
+            <div><i>03</i><b>完了を確認</b><small>完了画面・控えを保存</small></div>
+          </div>
+        </div>
+        <div class="payment-policy">
+          <h3>お支払い前にご確認ください</h3>
+          <div><b>受付期間</b><span>未定（決定後に掲載）</span></div>
+          <div><b>キャンセル・返金</b><span>ルールを確認してから受付を開始します</span></div>
+          <div><b>決済情報の管理</b><span>カード番号などは外部決済サービスで管理し、このサイトでは取得しません</span></div>
+          <div><b>支払い確認</b><span>確認方法・問い合わせ先は受付開始時に案内します</span></div>
+        </div>
+        <div class="payment-board-bottom"><span>金額・条件の掲載後にオンライン受付を開始します。</span><b>NOT OPEN</b></div>
       </div>
     </section>
     <section class="info-section section-wrap contact-section" id="contact">
@@ -112,6 +147,7 @@
           <p>電話番号はグループLINEで案内します。</p>
         </div>
       </div>
+      <p class="contact-privacy-note">個人の電話番号・アカウント情報は、このページには掲載しません。連絡方法はグループLINEで確認してください。</p>
     </section>
   </main>
   <footer class="footer footer-premium">
