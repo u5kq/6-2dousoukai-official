@@ -174,3 +174,24 @@ loadAlbum();
   }
  },{passive:true});
 })();
+
+
+/* STEP 09: polished anchor transitions and card reveal */
+(function(){
+ const links=[...document.querySelectorAll('a[href^="#"]')];
+ links.forEach(link=>link.addEventListener('click',event=>{
+  const target=document.querySelector(link.getAttribute('href'));
+  if(!target)return;
+  event.preventDefault();
+  target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  history.replaceState(null,'',link.getAttribute('href'));
+ }));
+ const cards=[...document.querySelectorAll('.album-item,.event-ticket,.rsvp-placeholder')];
+ if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('detail-visible');observer.unobserve(entry.target)}
+  });
+ },{threshold:.12});
+ cards.forEach(card=>{card.classList.add('detail-reveal');observer.observe(card)});
+})();
