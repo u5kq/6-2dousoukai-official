@@ -938,3 +938,17 @@ a,button{touch-action:manipulation}
 .footer-premium .footer-inner > .footer-signoff{margin-block-start:48px!important}
 @media(max-width:760px){.footer-premium .footer-inner > .footer-signoff{margin-block-start:34px!important}}
 @media(max-width:390px){.footer-premium .footer-inner > .footer-signoff{margin-block-start:30px!important}}
+
+
+/* ORGANIZER SOCIAL ICONS + TWO FUTURE MEMBER SLOTS */
+.organizer-profiles .organizer-profile{align-items:flex-start}
+.organizer-profile-body{min-width:0;width:100%}
+.organizer-socials{display:flex;align-items:center;gap:9px;margin:9px 0 13px}
+.organizer-social{display:grid;place-items:center;width:32px;height:32px;border:1px solid #eadbd5;border-radius:50%;background:#fffdfa;color:#594e4b;font-size:18px;font-weight:800;line-height:1;box-shadow:0 3px 8px rgba(65,45,35,.06)}
+.organizer-social.instagram{color:#b66d83;background:#fff7f8}
+.organizer-social.tiktok{color:#292929;background:#f5f5f5}
+.organizer-social.x-social{color:#222;background:#f7f7f7;font-size:15px}
+.organizer-profile-placeholder{border:1px dashed #d9c8bf!important;background:rgba(255,253,249,.72)!important}
+.organizer-profile-placeholder .organizer-avatar{background:linear-gradient(145deg,#f4eee9,#e9edf0 60%,#f5edda)!important;color:#9a8b80}
+.organizer-profile-placeholder .organizer-profile-comment{color:#9b8d83!important}
+@media(max-width:760px){.organizer-socials{gap:8px;margin:8px 0 11px}.organizer-social{width:30px;height:30px}}
