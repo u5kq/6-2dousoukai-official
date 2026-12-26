@@ -926,3 +926,9 @@ a,button{touch-action:manipulation}
 .organizer-profiles .organizer-profile{height:100%;min-width:0;align-items:flex-start}
 .organizer-profiles .organizer-profile h2{overflow-wrap:anywhere}
 @media(max-width:600px){.organizer-profiles{grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:17px}.organizer-profiles .organizer-profile{padding:17px 15px!important}}
+
+
+/* FOOTER CLASS GOAL — add breathing room above the signoff card */
+.footer-premium .footer-signoff{margin-top:38px!important}
+@media(max-width:760px){.footer-premium .footer-signoff{margin-top:28px!important}}
+@media(max-width:390px){.footer-premium .footer-signoff{margin-top:24px!important}}
