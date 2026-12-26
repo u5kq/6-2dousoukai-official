@@ -427,3 +427,41 @@ body{letter-spacing:.015em}
  .rsvp-form-heading-copy small{font-size:9px}
  .rsvp-form-heading-badge{padding:6px 8px;font-size:8px}
 }
+
+
+/* STEP 04-05 — event flow, calendar actions and payment guidance */
+.event-flow,.payment-steps{
+ max-width:760px;margin:22px auto 0;padding:22px clamp(18px,4vw,30px);
+ border:1px solid #eadfd2;border-radius:18px;background:#fffefa;
+ box-shadow:0 12px 30px rgba(76,55,38,.055);
+}
+.event-flow h3,.payment-steps h3{margin:0 0 16px;color:#51463e;font-size:15px;font-weight:900;letter-spacing:.04em}
+.event-timeline{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.event-timeline li{display:grid;grid-template-columns:82px minmax(0,1fr);gap:14px;position:relative;padding:0 0 18px}
+.event-timeline li:last-child{padding-bottom:0}
+.event-timeline li:before{content:"";position:absolute;left:31px;top:25px;bottom:0;width:1px;background:#ead9d2}
+.event-timeline li:last-child:before{display:none}
+.event-flow-time{z-index:1;display:flex;align-items:center;justify-content:center;align-self:start;min-height:27px;padding:4px 8px;border-radius:999px;background:#f8e8e6;color:#98666b;font-size:10px;font-weight:850}
+.event-timeline li:nth-child(2) .event-flow-time{background:#fbf1d9;color:#8b7544}
+.event-timeline li:nth-child(3) .event-flow-time{background:#edf3e9;color:#667e5e}
+.event-timeline li div{display:flex;flex-direction:column;gap:4px;padding-top:3px}
+.event-timeline li strong{color:#51463e;font-size:12px}
+.event-timeline li small{color:#918276;font-size:10px;line-height:1.8}
+.payment-total>small{display:block;margin-top:7px;color:#918276;font-size:10px;line-height:1.7}
+.payment-status-pending{justify-content:center;margin:0 auto 16px;padding:10px 12px;border-radius:999px;background:#fbf3df;color:#806d43;font-size:11px}
+.payment-steps{margin-top:16px}
+.payment-steps ol{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.payment-steps li{display:flex;flex-direction:column;gap:4px;padding-bottom:13px;border-bottom:1px solid #f0e8de}
+.payment-steps li:last-child{padding-bottom:0;border-bottom:0}
+.payment-steps li b{color:#51463e;font-size:12px}
+.payment-steps li span{color:#918276;font-size:10px;line-height:1.85}
+.payment-parent-brief{margin:16px auto 0;padding:16px 18px;border:1px solid #e5e9dc;border-radius:14px;background:#f4f7ef;color:#68745d;font-size:11px;line-height:1.95}
+.payment-parent-brief strong{display:inline-block;margin-bottom:3px;color:#52634b;font-size:12px}
+.payment-safety-note{max-width:700px;margin:12px auto 0;color:#998b7f;font-size:10px;line-height:1.8;text-align:center}
+@media(max-width:600px){
+ .event-flow,.payment-steps{padding:18px 15px;border-radius:15px}
+ .event-timeline li{grid-template-columns:70px minmax(0,1fr);gap:10px}
+ .event-timeline li:before{left:27px}
+ .event-actions{align-items:stretch}
+ .event-actions .utility-button{width:100%;justify-content:center}
+}
