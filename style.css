@@ -257,3 +257,14 @@ body{background:#fff8ed}
  .hero-polaroid,.hero-stamp{animation:none!important}
  .album-item,.event-ticket{transition:none!important}
 }
+
+
+/* Layout correction and branded loading moment */
+.album-grid .memory-large{grid-row:auto}
+.opening-screen{background:radial-gradient(circle at 50% 42%,#fffdf8 0,#fff1e8 68%,#f9e4d8 100%)}
+.opening-mark{border-radius:16px;background:var(--yellow);box-shadow:4px 4px 0 var(--ink)}
+.opening-title{letter-spacing:.04em;text-shadow:3px 3px 0 #ffda63}
+.opening-title span{color:#ed7192}
+.detail-reveal{opacity:0;transform:translateY(16px) scale(.985);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.detail-reveal.detail-visible{opacity:1;transform:translateY(0) scale(1)}
+@media(prefers-reduced-motion:reduce){.detail-reveal{opacity:1;transform:none;transition:none}}
