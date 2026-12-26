@@ -46,11 +46,7 @@
         <button class="filter-chip" type="button" data-filter="event" aria-pressed="false">行事</button>
         <button class="filter-chip" type="button" data-filter="friends" aria-pressed="false">みんな</button>
       </div>
-      <div class="memory-grid album-grid">
-        <button class="memory-card memory-large album-item" type="button" data-category="friends" data-title="みんなの集合写真" data-image="./assets/photos/01.jpg" aria-label="みんなの集合写真を拡大"><div class="photo-placeholder photo-group"><img class="album-photo" alt="" loading="lazy"><span>📷</span><small>PHOTO TO COME</small></div><span>みんなの集合写真</span></button>
-        <button class="memory-card memory-small album-item" type="button" data-category="school" data-title="学校での思い出" data-image="./assets/photos/02.jpg" aria-label="学校での思い出を拡大"><div class="photo-placeholder photo-school"><img class="album-photo" alt="" loading="lazy"><span>🌸</span><small>PHOTO TO COME</small></div><span>学校での思い出</span></button>
-        <button class="memory-card memory-small album-item" type="button" data-category="event" data-title="行事・日常の一コマ" data-image="./assets/photos/03.jpg" aria-label="行事・日常の一コマを拡大"><div class="photo-placeholder photo-event"><img class="album-photo" alt="" loading="lazy"><span>✏️</span><small>PHOTO TO COME</small></div><span>行事・日常の一コマ</span></button>
-      </div>
+      <div class="memory-grid album-grid" id="album-grid" aria-live="polite"><p class="album-loading">写真を読み込んでいます…</p></div>
       <p class="privacy-note">※写真は、写っている人の掲載許可を確認してから公開します。</p>
       <div class="photo-viewer" hidden role="dialog" aria-modal="true" aria-labelledby="viewer-title">
         <button class="viewer-close" type="button" aria-label="閉じる">×</button><button class="viewer-arrow viewer-prev" type="button" aria-label="前の写真">‹</button>
