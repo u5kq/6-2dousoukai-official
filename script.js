@@ -195,3 +195,25 @@ loadAlbum();
  },{threshold:.12});
  cards.forEach(card=>{card.classList.add('detail-reveal');observer.observe(card)});
 })();
+
+
+/* STEP 10: load the official Google Form only after its embed URL is configured.
+   Do not imitate Google Forms submission endpoints with custom HTML. */
+(function(){
+ const host=document.querySelector('#rsvp-form');
+ if(!host)return;
+ const formUrl=(host.dataset.formUrl||'').trim();
+ if(!formUrl)return;
+ let parsed;
+ try{parsed=new URL(formUrl)}catch{return}
+ if(parsed.protocol!=='https:'||!['docs.google.com','forms.google.com'].includes(parsed.hostname))return;
+ const frame=document.createElement('iframe');
+ frame.className='rsvp-google-frame';
+ frame.src=formUrl;
+ frame.title='6年2組 同窓会 出欠回答フォーム';
+ frame.loading='lazy';
+ frame.referrerPolicy='strict-origin-when-cross-origin';
+ frame.setAttribute('allow','');
+ frame.style.height=Math.max(650,Math.min(1600,Number(host.dataset.formHeight)||900))+'px';
+ host.replaceChildren(frame);
+})();
