@@ -932,3 +932,9 @@ a,button{touch-action:manipulation}
 .footer-premium .footer-signoff{margin-top:38px!important}
 @media(max-width:760px){.footer-premium .footer-signoff{margin-top:28px!important}}
 @media(max-width:390px){.footer-premium .footer-signoff{margin-top:24px!important}}
+
+
+/* ALL PAGES — consistent breathing room above the class-goal signoff */
+.footer-premium .footer-inner > .footer-signoff{margin-block-start:48px!important}
+@media(max-width:760px){.footer-premium .footer-inner > .footer-signoff{margin-block-start:34px!important}}
+@media(max-width:390px){.footer-premium .footer-inner > .footer-signoff{margin-block-start:30px!important}}
