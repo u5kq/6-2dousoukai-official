@@ -846,3 +846,13 @@ a,button{touch-action:manipulation}
  html{scroll-behavior:auto}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* RSVP EMBED VISIBILITY FIX */
+.rsvp-form-direct-link{display:inline-flex;align-items:center;gap:5px;margin-top:7px;color:#80624d;font-size:11px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.rsvp-google-frame{min-height:1100px!important}
+@media(max-width:760px){
+ .rsvp-form-shell{overflow:visible!important}
+ .rsvp-google-frame{height:1100px!important;min-height:1100px!important}
+ .rsvp-form-direct-link{min-height:36px;font-size:11px}
+}
