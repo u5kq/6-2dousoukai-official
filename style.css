@@ -391,3 +391,7 @@ body{background:#fff8ed}
 .opening-mascot{display:block;width:clamp(150px,44vw,250px);height:auto;margin:0 auto 10px;filter:drop-shadow(0 8px 10px #6d514322);animation:mascot-float 3.6s ease-in-out infinite}
 .opening-inner .opening-title{margin-top:0}
 @media(prefers-reduced-motion:reduce){.opening-mascot{animation:none}}
+
+.brand-mark img{display:block;width:34px;height:34px;object-fit:contain;}
+.footer-brand-mark{overflow:hidden;}
+.footer-brand-mark img{display:block;width:44px;height:44px;object-fit:contain;}
