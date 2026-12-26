@@ -960,3 +960,14 @@ a,button{touch-action:manipulation}
 .organizer-social.tiktok{color:#111;background:#f4f4f4;border-color:#e2e2e2}
 .organizer-social.x-social{color:#111;background:#f6f6f6;border-color:#e2e2e2}
 @media(max-width:760px){.organizer-social{width:32px;height:32px;padding:7px}}
+
+
+/* SOCIAL BRAND ICON POLISH — Instagram gradient app mark + TikTok layered note */
+.organizer-socials{gap:10px!important;margin:10px 0 14px!important}
+.organizer-social{width:38px!important;height:38px!important;padding:4px!important;border-radius:11px!important;overflow:hidden;box-shadow:0 3px 9px rgba(55,38,31,.09)!important}
+.organizer-social.instagram{padding:3px!important;background:#fff!important;border:1px solid #f0dce7!important;color:inherit!important}
+.organizer-social.instagram svg{width:100%;height:100%}
+.organizer-social.tiktok{padding:6px!important;background:#fff!important;border:1px solid #e5e5e5!important;color:#111!important}
+.organizer-social.tiktok svg{width:100%;height:100%}
+.organizer-social.x-social{width:38px!important;height:38px!important;padding:8px!important;border-radius:11px!important}
+@media(max-width:760px){.organizer-social{width:36px!important;height:36px!important}.organizer-social.x-social{width:36px!important;height:36px!important}}
