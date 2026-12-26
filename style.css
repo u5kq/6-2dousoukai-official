@@ -754,3 +754,34 @@ main>section{scroll-margin-top:88px}
 @media(prefers-reduced-motion:reduce){
  .album-item:hover,.event-ticket:hover{transform:none}
 }
+
+
+/* CLASS GOAL — HAPPY Dream footer signature */
+.footer-class-goal{
+  position:relative;isolation:isolate;overflow:hidden;
+  width:min(100%,680px);margin:0 auto 24px;padding:20px 22px 22px;
+  text-align:center;border:1.5px solid #f4d77e;border-radius:18px;
+  background:linear-gradient(120deg,#fff4c9 0%,#ffe1e8 52%,#e5f3ff 100%);
+  box-shadow:0 7px 0 #211d1d20, inset 0 0 0 5px #fff9;
+}
+.footer-class-goal .goal-caption{
+  display:block;margin-bottom:5px;color:#7e675d;
+  font:900 9px Nunito,sans-serif;letter-spacing:.24em;
+}
+.footer-class-goal strong{
+  display:block;color:#34302d;font:900 clamp(27px,6vw,46px)/1.2 Nunito,'Kiwi Maru',sans-serif;
+  letter-spacing:.035em;text-shadow:2px 3px 0 #ffffffb8;
+}
+.footer-class-goal strong span{
+  display:inline-block;margin-left:7px;color:#e66f91;
+  font-family:'Kiwi Maru',sans-serif;font-size:.88em;letter-spacing:.04em;
+}
+.footer-class-goal .goal-star{position:absolute;font-style:normal;line-height:1}
+.footer-class-goal .goal-star-a{left:7%;top:23%;font-size:22px;color:#e7ae31;transform:rotate(-12deg)}
+.footer-class-goal .goal-star-b{right:7%;bottom:18%;font-size:24px;color:#ed8ca6;transform:rotate(12deg)}
+@media(max-width:380px){
+ .footer-class-goal{padding:17px 12px 18px;margin-bottom:20px}
+ .footer-class-goal strong{font-size:25px}
+ .footer-class-goal .goal-star-a{left:4%;font-size:17px}
+ .footer-class-goal .goal-star-b{right:4%;font-size:19px}
+}
