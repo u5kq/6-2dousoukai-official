@@ -380,3 +380,14 @@ body{background:#fff8ed}
  .footer-brand-mark{transition:transform .25s}
  .footer-brand:hover .footer-brand-mark{transform:rotate(0) translateY(-2px)}
 }
+
+
+/* Class mascot: responsive hero artwork and icon */
+.hero-mascot-wrap{min-height:280px;}
+.hero-mascot{display:block;width:min(100%,420px);height:auto;max-height:390px;object-fit:contain;filter:drop-shadow(0 16px 18px #6d514322);animation:mascot-float 4.8s ease-in-out infinite;}
+@keyframes mascot-float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
+@media(max-width:760px){.hero-mascot-wrap{height:clamp(190px,48vw,280px);min-height:0}.hero-mascot{width:min(82vw,330px);max-height:100%;}}
+@media(prefers-reduced-motion:reduce){.hero-mascot{animation:none}}
+.opening-mascot{display:block;width:clamp(150px,44vw,250px);height:auto;margin:0 auto 10px;filter:drop-shadow(0 8px 10px #6d514322);animation:mascot-float 3.6s ease-in-out infinite}
+.opening-inner .opening-title{margin-top:0}
+@media(prefers-reduced-motion:reduce){.opening-mascot{animation:none}}
