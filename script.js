@@ -164,7 +164,7 @@ loadAlbum();
  const eventButton=document.querySelector('[data-copy-event]');
  const feedback=document.querySelector('[data-copy-feedback]');
  const pageUrl=window.location.href.split('#')[0];
- const eventText='6年2組 同窓会\\n開催日：2027年3月31日（水）\\n集合時間：18:30予定\\n会場・参加費：決まり次第お知らせ\\n'+pageUrl;
+ const eventText='6年2組 同窓会\n開催日：2027年3月31日（水）\n集合時間：18:30予定\n会場・参加費：決まり次第お知らせ\n'+pageUrl;
  async function copyText(value){
   if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);return true}
   const field=document.createElement('textarea');field.value=value;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();const ok=document.execCommand('copy');field.remove();return ok;
