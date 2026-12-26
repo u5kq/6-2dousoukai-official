@@ -188,3 +188,64 @@ button,a{-webkit-tap-highlight-color:transparent}
  html{scroll-behavior:auto}
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* FINAL OVERRIDE: restore the original rounded Japanese type and dark footer */
+body,
+.hero-editorial h1,
+.section-heading-row h2,
+.event-heading h2,
+.rsvp-heading h2,
+.payment-heading h2,
+.contact-section>h2,
+.rsvp-panel-copy>strong,
+.footer-signoff-goal,
+.footer-signoff-copy,
+.footer-nav,
+.footer-bottom{
+  font-family:"Kiwi Maru",sans-serif!important;
+}
+.footer-premium{
+  margin-top:0!important;
+  padding:0 clamp(16px,4vw,38px) calc(18px + env(safe-area-inset-bottom))!important;
+  background:#302c2a!important;
+  color:#fff8ed!important;
+}
+.footer-inner{
+  max-width:1080px!important;
+  padding:0 clamp(20px,4vw,42px) 18px!important;
+}
+.footer-signoff{
+  width:100%!important;
+  max-width:100%!important;
+  min-height:220px!important;
+  margin:0 0 30px!important;
+  padding:34px clamp(22px,5vw,54px)!important;
+  border-radius:2px!important;
+  background:linear-gradient(115deg,#f7e5d9 0%,#f7e9d6 52%,#e9e4f1 100%)!important;
+}
+.footer-signoff-copy{text-align:left!important;align-items:flex-start!important}
+.footer-nav{
+  justify-content:flex-start!important;
+  padding:19px 2px 24px!important;
+  border-top:1px solid #ffffff25!important;
+  border-bottom:1px solid #ffffff25!important;
+}
+.footer-nav a{color:#e8ddd4!important;font-size:11px!important}
+.footer-bottom{
+  margin-top:0!important;
+  padding:20px 2px 0!important;
+  border-top:0!important;
+  color:#b9aaa0!important;
+}
+.footer-bottom small{color:#cfc1b6!important}
+@media(max-width:760px){
+ .footer-premium{padding-left:18px!important;padding-right:18px!important}
+ .footer-inner{padding-top:0!important;padding-left:0!important;padding-right:0!important}
+ .footer-signoff{min-height:168px!important;padding:23px 18px!important;margin-bottom:22px!important}
+ .footer-signoff-copy{max-width:62%!important}
+ .footer-signoff-copy>strong{font-size:clamp(19px,5.4vw,24px)!important}
+ .footer-fuwarin{right:2%!important;bottom:0!important;width:clamp(105px,31vw,132px)!important;height:116px!important}
+ .footer-nav{gap:9px 13px!important}
+ .footer-bottom{align-items:flex-start!important;flex-direction:column!important;gap:5px!important}
+}
