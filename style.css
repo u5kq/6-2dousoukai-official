@@ -984,3 +984,45 @@ main>section:not(.hero){scroll-margin-top:88px}
 @media(prefers-reduced-motion:reduce){
   .hero-editorial h1,.album-item,.event-ticket{transition:none!important}
 }
+
+
+/* PAYMENT CHOICE SCREEN + editorial typography refinement */
+.payment-mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:680px;margin:28px auto 24px;padding:7px;background:#f7efe4;border:1px solid #eadfce;border-radius:15px}
+.payment-mode-button{position:relative;display:grid;grid-template-columns:36px 1fr;grid-template-rows:auto auto;align-items:center;column-gap:10px;text-align:left;padding:15px 17px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--ink);font:inherit;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.payment-mode-button>span{grid-row:1/3;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:#ad8074;font:900 11px Nunito,sans-serif}
+.payment-mode-button b{font-size:13px;line-height:1.5}
+.payment-mode-button small{font-size:10px;color:var(--text-muted);line-height:1.5}
+.payment-mode-button.is-active{background:#fff;border-color:#e6c8bd;box-shadow:0 4px 13px #49321b0b}
+.payment-mode-button.is-active>span{background:#f8dce3;color:#a34f6a}
+.payment-screen[hidden]{display:none!important}
+.payment-screen{animation:payment-enter .28s ease both}
+@keyframes payment-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.payment-methods-single{max-width:680px}
+.payment-methods-single .payment-method{width:100%}
+.payment-day{background:linear-gradient(145deg,#fffdf8,#f1f7ef);border:1px solid #dce8d7}
+.payment-day .method-icon{background:#dcebd5;color:#55764f;font-size:14px}
+.payment-day .method-state{background:#f7efd9;color:#92723b}
+.onsite-payment-steps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.onsite-payment-steps>div{display:flex;align-items:flex-start;gap:10px;padding:12px;background:#fff;border:1px solid #e9e7da;border-radius:8px}
+.onsite-payment-steps i{display:grid;place-items:center;flex:0 0 27px;height:27px;border-radius:50%;background:#e6f0e1;color:#58734f;font:900 10px Nunito,sans-serif;font-style:normal}
+.onsite-payment-steps b,.onsite-payment-steps small{display:block}
+.onsite-payment-steps b{font-size:11px;line-height:1.6}
+.onsite-payment-steps small{margin-top:3px;color:var(--text-muted);font-size:9px;line-height:1.6}
+.onsite-note{display:grid;grid-template-columns:105px 1fr;gap:10px;padding:13px 14px;background:#fff5df;border-radius:7px;color:#806b48}
+.onsite-note b{font-size:10px}
+.onsite-note span{font-size:10px;line-height:1.8}
+.payment-day .method-foot{margin-top:18px}
+.payment-heading>p{max-width:620px;line-height:1.9}
+.payment-total>strong{letter-spacing:.04em}
+.payment-policy>div span{line-height:1.85}
+@media(max-width:600px){
+ .payment-mode-switch{gap:6px;margin:20px 0;padding:5px}
+ .payment-mode-button{grid-template-columns:28px 1fr;column-gap:7px;padding:12px 9px}
+ .payment-mode-button>span{width:27px;height:27px;font-size:9px}
+ .payment-mode-button b{font-size:11px}
+ .payment-mode-button small{font-size:9px}
+ .onsite-payment-steps{grid-template-columns:1fr;gap:7px}
+ .onsite-payment-steps>div{padding:10px}
+ .onsite-note{grid-template-columns:1fr;gap:3px}
+}
+@media(prefers-reduced-motion:reduce){.payment-screen{animation:none}.payment-mode-button{transition:none}}
