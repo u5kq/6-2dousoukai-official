@@ -207,6 +207,7 @@ loadAlbum();
  let parsed;
  try{parsed=new URL(formUrl)}catch{return}
  if(parsed.protocol!=='https:'||!['docs.google.com','forms.google.com'].includes(parsed.hostname))return;
+ host.hidden=false;
  const frame=document.createElement('iframe');
  frame.className='rsvp-google-frame';
  frame.src=formUrl;
