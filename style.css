@@ -785,3 +785,7 @@ main>section{scroll-margin-top:88px}
  .footer-class-goal .goal-star-a{left:4%;font-size:17px}
  .footer-class-goal .goal-star-b{right:4%;font-size:19px}
 }
+
+/* Local scenery photo credits */
+.album-item .photo-credit{display:block;margin-top:5px;text-align:center;font-size:9px;line-height:1.5;letter-spacing:.01em;color:#9a8877;font-weight:500}
+.viewer-caption a{color:inherit;text-decoration:underline;text-underline-offset:3px}
