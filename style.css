@@ -306,3 +306,14 @@ body{background:#fff8ed}
  .event-ticket .event-row{grid-template-columns:78px 1fr}
  .info-paper{padding:26px 18px}
 }
+
+
+/* STEP 10 preparation: Google Forms embed frame */
+.rsvp-form-shell{max-width:720px;margin:24px auto 0;text-align:left}
+.rsvp-placeholder{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:none;min-height:190px;justify-content:center;background:#fffdf8;border:1px dashed #b8d4d8;border-radius:18px;padding:28px;color:#627d80}
+.rsvp-placeholder-mark{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:#dff0e7;color:#47785e;font:900 25px Nunito,sans-serif}
+.rsvp-placeholder strong{font-size:16px;color:#34302d}
+.rsvp-placeholder span:last-child{font-size:12px}
+.rsvp-privacy{font-size:11px!important;color:#7d817c!important;margin:14px auto 0;max-width:720px}
+.rsvp-google-frame{display:block;width:100%;height:900px;border:0;border-radius:14px;background:#fff}
+@media(max-width:640px){.rsvp-form-shell{margin-top:18px}.rsvp-google-frame{height:1050px}}
