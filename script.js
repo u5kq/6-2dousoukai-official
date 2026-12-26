@@ -10,9 +10,7 @@ let albumItems=[];
 let currentPhoto=0;
 let activeFilter='all';
 const visiblePhotos=()=>albumItems.filter(item=>!item.hidden);
-function applyAlbumFilter(){
- albumItems.forEach(item=>{item.hidden=activeFilter!=='all'&&item.dataset.category!==activeFilter});
-}
+function applyAlbumFilter(){albumItems.forEach(item=>{item.hidden=activeFilter!=='all'&&item.dataset.category!==activeFilter});}
 function showPhoto(index){
  const items=visiblePhotos();if(!items.length)return;
  currentPhoto=(index+items.length)%items.length;
@@ -21,36 +19,45 @@ function showPhoto(index){
  const source=item.dataset.image;
  if(source){
   viewerPhoto.src=source;viewerPhoto.alt=item.dataset.alt||item.dataset.title;
-  viewerPhoto.hidden=false;viewerFallback.hidden=true;viewerCaption.textContent='';
+  viewerPhoto.hidden=false;viewerFallback.hidden=true;
+  viewerCaption.replaceChildren();
+  if(item.dataset.credit)viewerCaption.append(document.createTextNode(item.dataset.credit+' '));
+  if(item.dataset.sourcePage){
+   const sourceLink=document.createElement('a');sourceLink.href=item.dataset.sourcePage;sourceLink.target='_blank';sourceLink.rel='noopener noreferrer';sourceLink.textContent='写真の出典';
+   viewerCaption.append(sourceLink);
+  }
+  if(item.dataset.licenseUrl){
+   viewerCaption.append(document.createTextNode(' · '));
+   const licenseLink=document.createElement('a');licenseLink.href=item.dataset.licenseUrl;licenseLink.target='_blank';licenseLink.rel='noopener noreferrer';licenseLink.textContent='ライセンス';
+   viewerCaption.append(licenseLink);
+  }
  }else{
   viewerPhoto.removeAttribute('src');viewerPhoto.alt='';
   viewerPhoto.hidden=true;viewerFallback.hidden=false;viewerCaption.textContent='掲載写真を準備中です';
  }
 }
-function openPhoto(item){
- showPhoto(visiblePhotos().indexOf(item));
- viewer.hidden=false;document.body.classList.add('viewer-open');
- viewer.querySelector('.viewer-close').focus();
-}
+function openPhoto(item){showPhoto(visiblePhotos().indexOf(item));viewer.hidden=false;document.body.classList.add('viewer-open');viewer.querySelector('.viewer-close').focus();}
 function closeViewer(){viewer.hidden=true;document.body.classList.remove('viewer-open')}
 function makePhotoCard(photo,index){
  const button=document.createElement('button');
  button.type='button';button.className='memory-card album-item '+(index===0?'memory-large':'memory-small');
  button.dataset.category=photo.category;button.dataset.title=photo.title;
  button.dataset.image=photo.image||'';button.dataset.alt=photo.alt||photo.title;
+ button.dataset.credit=photo.credit||'';button.dataset.sourcePage=photo.sourcePage||'';button.dataset.licenseUrl=photo.licenseUrl||'';
  button.setAttribute('aria-label',photo.title+'を拡大');
  const art=document.createElement('div');art.className='photo-placeholder '+(photo.tone||'photo-group');
  const icon=document.createElement('span');icon.textContent=photo.icon||'📷';
- const label=document.createElement('small');label.textContent='PHOTO TO COME';
+ const label=document.createElement('small');label.textContent=photo.image?'LOCAL PHOTO':'PHOTO TO COME';
  if(photo.image){
   const image=document.createElement('img');image.className='album-photo';image.alt=photo.alt||photo.title;image.loading='lazy';
   image.addEventListener('load',()=>{image.classList.add('is-loaded');art.classList.add('has-photo')});
-  image.addEventListener('error',()=>{image.removeAttribute('src')});
+  image.addEventListener('error',()=>{image.removeAttribute('src');label.textContent='PHOTO UNAVAILABLE'});
   image.src=photo.image;art.append(image);
  }
  art.append(icon,label);
  const caption=document.createElement('span');caption.textContent=photo.title;
  button.append(art,caption);
+ if(photo.credit){const credit=document.createElement('small');credit.className='photo-credit';credit.textContent=photo.credit;button.append(credit)}
  button.addEventListener('click',()=>openPhoto(button));
  return button;
 }
@@ -64,157 +71,27 @@ async function loadAlbum(){
   albumItems=photos.map(makePhotoCard);
   albumItems.forEach(item=>albumGrid.append(item));
   applyAlbumFilter();
-  if(!albumItems.length){
-   const empty=document.createElement('p');empty.className='album-loading';empty.textContent='掲載できる写真を準備中です。';albumGrid.append(empty);
-  }
+  if(!albumItems.length){const empty=document.createElement('p');empty.className='album-loading';empty.textContent='掲載できる写真を準備中です。';albumGrid.append(empty)}
  }catch(error){
   albumGrid.replaceChildren();
   const message=document.createElement('p');message.className='album-loading';message.textContent='写真アルバムを読み込めませんでした。時間をおいて再読み込みしてください。';albumGrid.append(message);
  }
 }
-filterButtons.forEach(button=>button.addEventListener('click',()=>{
- activeFilter=button.dataset.filter;
- filterButtons.forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active))});
- applyAlbumFilter();
-}));
+filterButtons.forEach(button=>button.addEventListener('click',()=>{activeFilter=button.dataset.filter;filterButtons.forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active))});applyAlbumFilter()}));
 viewer?.querySelector('.viewer-close')?.addEventListener('click',closeViewer);
 viewer?.querySelector('.viewer-prev')?.addEventListener('click',()=>showPhoto(currentPhoto-1));
 viewer?.querySelector('.viewer-next')?.addEventListener('click',()=>showPhoto(currentPhoto+1));
 viewer?.addEventListener('click',event=>{if(event.target===viewer)closeViewer()});
-document.addEventListener('keydown',event=>{
- if(viewer?.hidden)return;
- if(event.key==='Escape')closeViewer();
- if(event.key==='ArrowLeft')showPhoto(currentPhoto-1);
- if(event.key==='ArrowRight')showPhoto(currentPhoto+1);
-});
-(function(){
- let startX=0,startY=0;
- const content=viewer?.querySelector('.viewer-content');
- content?.addEventListener('touchstart',event=>{const touch=event.changedTouches[0];startX=touch.clientX;startY=touch.clientY},{passive:true});
- content?.addEventListener('touchend',event=>{
-  const touch=event.changedTouches[0],dx=touch.clientX-startX,dy=touch.clientY-startY;
-  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25)showPhoto(currentPhoto+(dx<0?1:-1));
- },{passive:true});
-})();
+document.addEventListener('keydown',event=>{if(viewer?.hidden)return;if(event.key==='Escape')closeViewer();if(event.key==='ArrowLeft')showPhoto(currentPhoto-1);if(event.key==='ArrowRight')showPhoto(currentPhoto+1)});
+(function(){let startX=0,startY=0;const content=viewer?.querySelector('.viewer-content');content?.addEventListener('touchstart',event=>{const touch=event.changedTouches[0];startX=touch.clientX;startY=touch.clientY},{passive:true});content?.addEventListener('touchend',event=>{const touch=event.changedTouches[0],dx=touch.clientX-startX,dy=touch.clientY-startY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25)showPhoto(currentPhoto+(dx<0?1:-1))},{passive:true})})();
 loadAlbum();
-
 /* STEP 05: short, skippable opening screen */
-(function(){
- const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(reduced)return;
- const opening=document.createElement('div');
- opening.className='opening-screen';
- opening.setAttribute('aria-hidden','true');
- opening.innerHTML='<div class="opening-inner"><img class="opening-mascot" src="./assets/toyo-chan.png" alt=""><h1 class="opening-title">6年2組<br><span>同窓会</span></h1></div>';
- document.body.appendChild(opening);
- let dismissed=false;
- const dismiss=()=>{
-  if(dismissed)return;
-  dismissed=true;
-  opening.classList.add('is-leaving');
-  window.setTimeout(()=>opening.remove(),650);
-  ['pointerdown','keydown','touchstart'].forEach(type=>window.removeEventListener(type,dismiss));
- };
- ['pointerdown','keydown','touchstart'].forEach(type=>window.addEventListener(type,dismiss,{once:true,passive:true}));
- window.setTimeout(dismiss,900);
-})();
+(function(){const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduced)return;const opening=document.createElement('div');opening.className='opening-screen';opening.setAttribute('aria-hidden','true');opening.innerHTML='<div class="opening-inner"><img class="opening-mascot" src="./assets/toyo-chan.png" alt=""><h1 class="opening-title">6年2組<br><span>同窓会</span></h1></div>';document.body.appendChild(opening);let dismissed=false;const dismiss=()=>{if(dismissed)return;dismissed=true;opening.classList.add('is-leaving');window.setTimeout(()=>opening.remove(),650);['pointerdown','keydown','touchstart'].forEach(type=>window.removeEventListener(type,dismiss))};['pointerdown','keydown','touchstart'].forEach(type=>window.addEventListener(type,dismiss,{once:true,passive:true}));window.setTimeout(dismiss,900)})();
 /* Gentle section entrance */
-(function(){
- const sections=[...document.querySelectorAll('main > section')];
- if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- sections.forEach(section=>section.classList.add('reveal-on-scroll'));
- const observer=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-   if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}
-  });
- },{threshold:.12});
- sections.forEach(section=>observer.observe(section));
-})();
-
-
+(function(){const sections=[...document.querySelectorAll('main > section')];if(!('IntersectionObserver'in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;sections.forEach(section=>section.classList.add('reveal-on-scroll'));const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}})},{threshold:.12});sections.forEach(section=>observer.observe(section))})();
 /* STEP 06: mobile-first navigation and accessibility polish */
-(function(){
- const navLinks=[...document.querySelectorAll('.nav a')];
- const sections=navLinks.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
- if('IntersectionObserver' in window){
-  const observer=new IntersectionObserver(entries=>{
-   entries.forEach(entry=>{
-    if(!entry.isIntersecting)return;
-    navLinks.forEach(link=>{
-     const active=link.getAttribute('href')==='#'+entry.target.id;
-     if(active)link.setAttribute('aria-current','location');
-     else link.removeAttribute('aria-current');
-    });
-   });
-  },{rootMargin:'-22% 0px -65% 0px',threshold:0});
-  sections.forEach(section=>observer.observe(section));
- }
- document.addEventListener('keydown',event=>{
-  if(event.key==='Escape'&&nav?.classList.contains('open')){
-   nav.classList.remove('open');
-   toggle?.setAttribute('aria-expanded','false');
-   if(toggle){toggle.textContent='☰';toggle.setAttribute('aria-label','メニューを開く');toggle.focus()}
-  }
- });
-})();
-
-
-/* STEP 07: touch-friendly album viewer */
-(function(){
- let startX=0,startY=0;
- const content=viewer?.querySelector('.viewer-content');
- content?.addEventListener('touchstart',event=>{
-  const touch=event.changedTouches[0];startX=touch.clientX;startY=touch.clientY;
- },{passive:true});
- content?.addEventListener('touchend',event=>{
-  const touch=event.changedTouches[0];
-  const dx=touch.clientX-startX,dy=touch.clientY-startY;
-  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25){
-   showPhoto(currentPhoto+(dx<0?1:-1));
-  }
- },{passive:true});
-})();
-
-
+(function(){const navLinks=[...document.querySelectorAll('.nav a')];const sections=navLinks.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(!entry.isIntersecting)return;navLinks.forEach(link=>{const active=link.getAttribute('href')==='#'+entry.target.id;if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')})})},{rootMargin:'-22% 0px -65% 0px',threshold:0});sections.forEach(section=>observer.observe(section))}document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav?.classList.contains('open')){nav.classList.remove('open');toggle?.setAttribute('aria-expanded','false');if(toggle){toggle.textContent='☰';toggle.setAttribute('aria-label','メニューを開く');toggle.focus()}}})})();
 /* STEP 09: polished anchor transitions and card reveal */
-(function(){
- const links=[...document.querySelectorAll('a[href^="#"]')];
- links.forEach(link=>link.addEventListener('click',event=>{
-  const target=document.querySelector(link.getAttribute('href'));
-  if(!target)return;
-  event.preventDefault();
-  target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-  history.replaceState(null,'',link.getAttribute('href'));
- }));
- const cards=[...document.querySelectorAll('.album-item,.event-ticket,.rsvp-placeholder')];
- if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const observer=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-   if(entry.isIntersecting){entry.target.classList.add('detail-visible');observer.unobserve(entry.target)}
-  });
- },{threshold:.12});
- cards.forEach(card=>{card.classList.add('detail-reveal');observer.observe(card)});
-})();
-
-
-/* STEP 10: load the official Google Form only after its embed URL is configured.
-   Do not imitate Google Forms submission endpoints with custom HTML. */
-(function(){
- const host=document.querySelector('#rsvp-form');
- if(!host)return;
- const formUrl=(host.dataset.formUrl||'').trim();
- if(!formUrl)return;
- let parsed;
- try{parsed=new URL(formUrl)}catch{return}
- if(parsed.protocol!=='https:'||!['docs.google.com','forms.google.com'].includes(parsed.hostname))return;
- host.hidden=false;
- const frame=document.createElement('iframe');
- frame.className='rsvp-google-frame';
- frame.src=formUrl;
- frame.title='6年2組 同窓会 出欠回答フォーム';
- frame.loading='lazy';
- frame.referrerPolicy='strict-origin-when-cross-origin';
- frame.setAttribute('allow','');
- frame.style.height=Math.max(650,Math.min(1600,Number(host.dataset.formHeight)||900))+'px';
- host.replaceChildren(frame);
-})();
+(function(){const links=[...document.querySelectorAll('a[href^="#"]')];links.forEach(link=>link.addEventListener('click',event=>{const target=document.querySelector(link.getAttribute('href'));if(!target)return;event.preventDefault();target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});history.replaceState(null,'',link.getAttribute('href'))}));const cards=[...document.querySelectorAll('.album-item,.event-ticket,.rsvp-placeholder')];if(!('IntersectionObserver'in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('detail-visible');observer.unobserve(entry.target)}})},{threshold:.12});cards.forEach(card=>{card.classList.add('detail-reveal');observer.observe(card)})})();
+/* STEP 10: load the official Google Form only after its embed URL is configured. */
+(function(){const host=document.querySelector('#rsvp-form');if(!host)return;const formUrl=(host.dataset.formUrl||'').trim();if(!formUrl)return;let parsed;try{parsed=new URL(formUrl)}catch{return}if(parsed.protocol!=='https:'||!['docs.google.com','forms.google.com'].includes(parsed.hostname))return;host.hidden=false;const frame=document.createElement('iframe');frame.className='rsvp-google-frame';frame.src=formUrl;frame.title='6年2組 同窓会 出欠回答フォーム';frame.loading='lazy';frame.referrerPolicy='strict-origin-when-cross-origin';frame.setAttribute('allow','');frame.style.height=Math.max(650,Math.min(1600,Number(host.dataset.formHeight)||900))+'px';host.replaceChildren(frame)})();
