@@ -165,7 +165,7 @@ loadAlbum();
  const calendarButton=document.querySelector('[data-download-calendar]');
  const feedback=document.querySelector('[data-copy-feedback]');
  const pageUrl=window.location.href.split('#')[0];
- const eventText='6年2組 同窓会\\n開催日：2027年3月31日（水）\\n集合時間：18:30予定\\n会場：未定（決まり次第お知らせ）\\n当日の流れ：集合・受付／食事会／解散（時刻未定）\\n'+pageUrl;
+ const eventText='6年2組 同窓会\n開催日：2027年3月31日（水）\n集合時間：18:30予定\n会場：未定（決まり次第お知らせ）\n当日の流れ：集合・受付／食事会／解散（時刻未定）\n'+pageUrl;
  async function copyText(value){
   if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);return true}
   const field=document.createElement('textarea');field.value=value;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();const ok=document.execCommand('copy');field.remove();return ok;
@@ -182,8 +182,8 @@ loadAlbum();
   catch{if(feedback)feedback.textContent='コピーできませんでした';}
  });
  calendarButton?.addEventListener('click',()=>{
-  const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\\.\\d{3}/,'');
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Class 6-2 Reunion//JP','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:class6-2-reunion-20270331@reunion.local','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:20270331','DTEND;VALUE=DATE:20270401','SUMMARY:6年2組 同窓会','DESCRIPTION:集合時間：18:30予定\\n会場：未定（決まり次第お知らせ）\\n詳細は公式案内ページをご確認ください。','URL:'+pageUrl,'END:VEVENT','END:VCALENDAR'].join('\\r\\n');
+  const stamp=new Date().toISOString().slice(0,19).replace(/[-:]/g,'')+'Z';
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Class 6-2 Reunion//JP','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:class6-2-reunion-20270331@reunion.local','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:20270331','DTEND;VALUE=DATE:20270401','SUMMARY:6年2組 同窓会','DESCRIPTION:集合時間：18:30予定\\n会場：未定（決まり次第お知らせ）\\n詳細は公式案内ページをご確認ください。','URL:'+pageUrl,'END:VEVENT','END:VCALENDAR'].join('\r\n');
   const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'});
   const url=URL.createObjectURL(blob);
   const download=document.createElement('a');download.href=url;download.download='class-6-2-reunion-20270331.ics';document.body.append(download);download.click();download.remove();
