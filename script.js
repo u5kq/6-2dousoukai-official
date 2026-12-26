@@ -51,3 +51,30 @@ document.addEventListener('keydown',event=>{if(viewer?.hidden)return;if(event.ke
  },{threshold:.12});
  sections.forEach(section=>observer.observe(section));
 })();
+
+
+/* STEP 06: mobile-first navigation and accessibility polish */
+(function(){
+ const navLinks=[...document.querySelectorAll('.nav a')];
+ const sections=navLinks.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+    if(!entry.isIntersecting)return;
+    navLinks.forEach(link=>{
+     const active=link.getAttribute('href')==='#'+entry.target.id;
+     if(active)link.setAttribute('aria-current','location');
+     else link.removeAttribute('aria-current');
+    });
+   });
+  },{rootMargin:'-22% 0px -65% 0px',threshold:0});
+  sections.forEach(section=>observer.observe(section));
+ }
+ document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&nav?.classList.contains('open')){
+   nav.classList.remove('open');
+   toggle?.setAttribute('aria-expanded','false');
+   if(toggle){toggle.textContent='☰';toggle.setAttribute('aria-label','メニューを開く');toggle.focus()}
+  }
+ });
+})();
