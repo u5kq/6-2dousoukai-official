@@ -587,3 +587,92 @@ body{letter-spacing:.015em}
  .organizer-message{margin-top:14px;padding:25px 20px}
  .organizer-message p{font-size:12px}
 }
+
+
+/* FINAL MOBILE PASS — iPhone / Android touch, safe-area and narrow-screen fit */
+html{scroll-padding-top:84px}
+body{overflow-x:hidden}
+img,iframe{max-width:100%}
+button,a{touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline-offset:3px}
+@media(max-width:760px){
+ html{scroll-padding-top:calc(74px + env(safe-area-inset-top))}
+ body{padding-bottom:env(safe-area-inset-bottom)}
+ .topbar{
+  top:0;min-height:calc(66px + env(safe-area-inset-top));
+  height:auto;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;
+  display:flex;align-items:center;gap:10px
+ }
+ .brand{min-width:0;flex:1;gap:9px}
+ .brand-name{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .brand-mark{flex:0 0 39px}
+ .menu-toggle{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;font-size:20px}
+ .nav{
+  display:none;position:absolute;top:calc(100% + 1px);left:10px;right:10px;
+  max-height:min(72svh,520px);overflow-y:auto;overscroll-behavior:contain;
+  padding:9px;gap:3px;flex-direction:column;
+  border:1px solid var(--line);border-radius:17px;
+  background:rgba(255,253,248,.98);box-shadow:0 14px 34px rgba(65,48,34,.15)
+ }
+ .nav.open{display:flex}
+ .nav a{display:flex;align-items:center;min-height:46px;padding:11px 13px;font-size:13px;white-space:normal}
+ .nav a:after{display:none}
+ .nav a[aria-current]{background:#f9ebeb;color:var(--pink-deep)}
+ .hero-editorial{min-height:0}
+ .hero-actions{width:100%;gap:9px}
+ .hero-actions>*{min-height:46px}
+ .section-wrap{width:calc(100% - 20px);padding:34px 15px}
+ .memories{width:calc(100% - 20px);margin-left:auto;margin-right:auto}
+ .album-filters{gap:7px;margin:17px 0 10px}
+ .filter-chip{min-height:40px;padding:8px 13px}
+ .memory-grid{min-width:0}
+ .memory-card{min-width:0}
+ .photo-viewer{padding:14px}
+ .viewer-close,.viewer-arrow{width:44px;height:44px;min-width:44px;min-height:44px}
+ .event-ticket{border-radius:18px}
+ .event-ticket .event-row{grid-template-columns:minmax(64px,26%) minmax(0,1fr);gap:10px}
+ .event-ticket .event-row strong{font-size:12px;line-height:1.7}
+ .event-actions{display:grid;grid-template-columns:1fr;gap:8px}
+ .event-actions .utility-button{width:100%;min-height:46px}
+ .event-flow{padding:16px 13px}
+ .event-timeline li{gap:10px}
+ .event-timeline li>div{min-width:0}
+ .event-timeline small{line-height:1.7;overflow-wrap:anywhere}
+ .rsvp-panel{padding:16px 13px}
+ .rsvp-panel-top{align-items:flex-start}
+ .rsvp-state{max-width:100%;white-space:normal}
+ .rsvp-form-shell{width:100%;max-width:100%;overflow:hidden}
+ .rsvp-form-heading{gap:8px;padding:13px 11px}
+ .rsvp-form-heading-copy{min-width:0}
+ .rsvp-form-heading-badge{flex:0 0 auto;font-size:8px}
+ .rsvp-google-frame{display:block;width:100%;max-width:100%;border:0}
+ .payment-board{width:100%;min-width:0}
+ .payment-mode-switch{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .payment-mode-button{min-width:0}
+ .payment-screen,.payment-steps,.payment-parent-brief{overflow-wrap:anywhere}
+ .contact-method-card{padding:14px}
+ .contact-method-card strong{font-size:13px}
+ .footer-premium{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+ .footer-nav a{display:inline-flex;align-items:center;min-height:38px;padding:5px 2px}
+ .back-to-top{right:12px;bottom:calc(14px + env(safe-area-inset-bottom));width:46px;height:46px}
+ .organizer-hero{width:calc(100% - 20px)}
+ .organizer-content{width:calc(100% - 20px)}
+ .organizer-bottom{display:grid;grid-template-columns:1fr}
+ .organizer-bottom a{width:100%;min-height:47px}
+}
+@media(max-width:390px){
+ .brand-name{font-size:11px}
+ .hero-editorial{padding-left:15px;padding-right:15px}
+ .hero-editorial h1{font-size:clamp(48px,14vw,62px)}
+ .hero-actions{flex-direction:column;align-items:stretch}
+ .hero-actions>*{width:100%}
+ .section-wrap{padding-left:12px;padding-right:12px}
+ .event-ticket .ticket-date strong{font-size:clamp(27px,9vw,38px)}
+ .rsvp-form-heading-badge{display:none}
+ .footer-signoff-copy{max-width:68%!important}
+ .organizer-hero h1{font-size:clamp(29px,9vw,38px)}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
