@@ -96,25 +96,21 @@ loadAlbum();
 /* STEP 10: load the official Google Form only after its embed URL is configured. */
 (function(){const host=document.querySelector('#rsvp-form');if(!host)return;const formUrl=(host.dataset.formUrl||'').trim();if(!formUrl)return;let parsed;try{parsed=new URL(formUrl)}catch{return}if(parsed.protocol!=='https:'||!['docs.google.com','forms.google.com'].includes(parsed.hostname))return;host.hidden=false;const frame=document.createElement('iframe');frame.className='rsvp-google-frame';frame.src=formUrl;frame.title='6年2組 同窓会 出欠回答フォーム';frame.loading='lazy';frame.referrerPolicy='strict-origin-when-cross-origin';frame.setAttribute('allow','');frame.style.height=Math.max(650,Math.min(1600,Number(host.dataset.formHeight)||900))+'px';host.replaceChildren(frame)})();
 
-/* ONLINE PAYMENT — open only a configured HTTPS checkout hosted by the provider.
-   Never collect or store card, bank, or other payment credentials on this website. */
+/* PayPay checkout remains disabled until an adult organizer configures an approved official checkout URL. */
 (function(){
  const link=document.querySelector('#payment-checkout-link');
- if(!link)return;
  const board=document.querySelector('.payment-board');
- const configured=(board?.dataset.checkoutUrl||'').trim();
+ if(!link||!board)return;
+ const configured=(board.dataset.checkoutUrl||'').trim();
  if(!configured)return;
  let url;
  try{url=new URL(configured)}catch{return}
- if(url.protocol!=='https:')return;
+ if(url.protocol!=='https:'||!/(^|\\.)paypay\\.ne\\.jp$/.test(url.hostname))return;
  link.href=url.href;
  link.target='_blank';
  link.rel='noopener noreferrer';
  link.removeAttribute('aria-disabled');
  link.removeAttribute('tabindex');
- link.textContent='安全な外部決済ページへ進む';
+ link.textContent='PayPay公式決済ページへ進む';
  const arrow=document.createElement('span');arrow.textContent='↗';link.append(arrow);
- link.addEventListener('click',()=>{
-  link.setAttribute('aria-label','外部の決済サービスを新しいタブで開きます');
- });
 })();
