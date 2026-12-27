@@ -85,8 +85,50 @@ viewer?.addEventListener('click',event=>{if(event.target===viewer)closeViewer()}
 document.addEventListener('keydown',event=>{if(viewer?.hidden)return;if(event.key==='Escape')closeViewer();if(event.key==='ArrowLeft')showPhoto(currentPhoto-1);if(event.key==='ArrowRight')showPhoto(currentPhoto+1)});
 (function(){let startX=0,startY=0;const content=viewer?.querySelector('.viewer-content');content?.addEventListener('touchstart',event=>{const touch=event.changedTouches[0];startX=touch.clientX;startY=touch.clientY},{passive:true});content?.addEventListener('touchend',event=>{const touch=event.changedTouches[0],dx=touch.clientX-startX,dy=touch.clientY-startY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25)showPhoto(currentPhoto+(dx<0?1:-1))},{passive:true})})();
 loadAlbum();
-/* STEP 05: short, skippable opening screen */
-(function(){const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduced)return;const opening=document.createElement('div');opening.className='opening-screen';opening.setAttribute('aria-hidden','true');opening.innerHTML='<div class="opening-inner"><img class="opening-mascot" src="./assets/toyo-chan.png" alt=""><h1 class="opening-title">6年2組<br><span>同窓会</span></h1></div>';document.body.appendChild(opening);let dismissed=false;const dismiss=()=>{if(dismissed)return;dismissed=true;opening.classList.add('is-leaving');window.setTimeout(()=>opening.remove(),650);['pointerdown','keydown','touchstart'].forEach(type=>window.removeEventListener(type,dismiss))};['pointerdown','keydown','touchstart'].forEach(type=>window.addEventListener(type,dismiss,{once:true,passive:true}));window.setTimeout(dismiss,900)})();
+/* First visit welcome message, shown after the opening animation */
+(function(){
+ const KEY='class62-reunion-welcome-seen-v1';
+ let seen=false;try{seen=localStorage.getItem(KEY)==='yes'}catch{}
+ if(seen)return;
+ const show=()=>{
+  if(document.querySelector('.welcome-overlay'))return;
+  const overlay=document.createElement('div');
+  overlay.className='welcome-overlay';
+  overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-labelledby','welcome-title');
+  overlay.innerHTML=`
+   <section class="welcome-card">
+    <div class="welcome-decoration welcome-flower" aria-hidden="true">✿</div>
+    <div class="welcome-decoration welcome-sparkle" aria-hidden="true">✧</div>
+    <div class="welcome-mascot-wrap"><img src="./assets/toyo-chan.png" alt="" class="welcome-mascot"></div>
+    <span class="welcome-kicker">WELCOME TO OUR MEMORY BOOK</span>
+    <h2 id="welcome-title">6年2組同窓会<br><span>特設ページへようこそ！！</span></h2>
+    <p class="welcome-lead">このサイトでは、同窓会の運営と個人情報の保護に配慮しながら、6年2組の思い出の写真や記事を掲載していきます。よろしければ、ゆっくりご覧ください！</p>
+    <div class="welcome-privacy">
+     <h3><span aria-hidden="true">🔒</span> 個人情報保護についてのお願い</h3>
+     <ul>
+      <li>当サイトは、URLをお知らせしている方を対象とした限定公開を予定しています。</li>
+      <li>クラス外の方へのURL共有・転載はお控えください。</li>
+      <li>写真やお名前を掲載する場合があります。掲載にあたっては、本人や必要な保護者の確認・許可を大切にし、個人情報の保護に配慮します。</li>
+     </ul>
+    </div>
+    <p class="welcome-note">掲載内容について気になることがあれば、企画者までお知らせください。</p>
+    <button type="button" class="welcome-continue">内容を確認してサイトを見る <span aria-hidden="true">→</span></button>
+    <small class="welcome-credit">© 6年2組同窓会実行委員</small>
+   </section>`;
+  document.body.append(overlay);document.body.classList.add('welcome-open');
+  const button=overlay.querySelector('.welcome-continue');
+  button.addEventListener('click',()=>{try{localStorage.setItem(KEY,'yes')}catch{}overlay.classList.add('is-closing');document.body.classList.remove('welcome-open');window.setTimeout(()=>overlay.remove(),220)});
+  button.focus();
+ };
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduced){window.setTimeout(show,80);return}
+ const opening=document.createElement('div');opening.className='opening-screen';opening.setAttribute('aria-hidden','true');
+ opening.innerHTML='<div class="opening-inner"><img class="opening-mascot" src="./assets/toyo-chan.png" alt=""><h1 class="opening-title">6年2組<br><span>同窓会</span></h1></div>';
+ document.body.appendChild(opening);let dismissed=false;
+ const dismiss=()=>{if(dismissed)return;dismissed=true;opening.classList.add('is-leaving');window.setTimeout(()=>{opening.remove();show()},650);['pointerdown','keydown','touchstart'].forEach(type=>window.removeEventListener(type,dismiss))};
+ ['pointerdown','keydown','touchstart'].forEach(type=>window.addEventListener(type,dismiss,{once:true,passive:true}));
+ window.setTimeout(dismiss,900);
+})();
 /* Gentle section entrance */
 (function(){const sections=[...document.querySelectorAll('main > section')];if(!('IntersectionObserver'in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;sections.forEach(section=>section.classList.add('reveal-on-scroll'));const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}})},{threshold:.12});sections.forEach(section=>observer.observe(section))})();
 /* STEP 06: mobile-first navigation and accessibility polish */
