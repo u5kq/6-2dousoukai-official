@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" href="./assets/toyo-chan.png">
   <link rel="apple-touch-icon" href="./assets/toyo-chan.png">
   <link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="./refresh.css?v=20261227-17">
+  <link rel="stylesheet" href="./refresh.css?v=20261227-19">
   <style>
     .newsletter-page{max-width:1080px;margin:0 auto;padding:0 22px 90px}
     .newsletter-hero{position:relative;margin:34px auto 0;padding:58px 28px 52px;max-width:1000px;overflow:hidden;text-align:center;border:1px solid #eadfce;border-radius:30px;background:linear-gradient(135deg,#fff0e5 0%,#fff9ed 55%,#f4f4df 100%);box-shadow:0 12px 32px #6c50300d}
@@ -51,7 +51,19 @@
     @media(max-width:390px){.newsletter-grid{gap:15px 10px}.newsletter-paper{min-height:165px}.newsletter-paper-title{font-size:15px}.newsletter-paper-illustration{height:55px;font-size:25px}.newsletter-count{padding:8px 11px}.newsletter-intro p{font-size:11px}}
     @media(prefers-reduced-motion:no-preference){.newsletter-card{transition:transform .2s,box-shadow .2s}.newsletter-card:hover{transform:translateY(-4px) rotate(0);box-shadow:0 12px 22px #5b463018}}
 
-    /* Mobile-first refinement: newsletter archive */
+
+    .article-grid{align-items:stretch}
+    .article-card{padding:19px 18px 16px;transform:none!important;border-radius:16px;min-height:230px}
+    .article-card:before{display:none}
+    .article-label{display:inline-block;margin-bottom:10px;padding:4px 9px;border-radius:999px;background:#f8e9ec;color:#a76e79;font:900 8px Nunito,sans-serif;letter-spacing:.12em}
+    .article-card-top{display:flex;justify-content:space-between;gap:8px;color:#a18c78;font:800 8px Nunito,sans-serif;letter-spacing:.08em}
+    .article-card h3{margin:13px 0 6px;color:#51453d;font-size:17px;line-height:1.5}
+    .article-date{margin:0 0 12px;color:#a08f80;font-size:10px}
+    .article-excerpt{margin:0;color:#74685e;font-size:12px;line-height:1.95;min-height:70px}
+    .article-card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:15px;padding-top:10px;border-top:1px dashed #e7d9cc;color:#a18c78;font-size:9px}
+    .article-card-bottom span{color:#d0ad63;font-size:16px}
+    @media(max-width:760px){.article-card{min-height:0;padding:16px 14px 13px}.article-card h3{font-size:14px}.article-excerpt{font-size:10px;min-height:0}.article-label{font-size:7px}}
+\n    /* Mobile-first refinement: newsletter archive */
     .newsletter-page,.newsletter-hero,.newsletter-grid,.newsletter-card{box-sizing:border-box;min-width:0}
     .newsletter-hero h1,.newsletter-hero p,.newsletter-intro p{overflow-wrap:anywhere}
     .newsletter-card{width:100%;cursor:default}
@@ -135,87 +147,23 @@
   <section class="newsletter-hero">
     <span class="mini-kicker">CLASS 6-2 · NEWSLETTER ARCHIVE</span>
     <h1>あの日の<span>学級だより</span></h1>
-    <p>教室で過ごした日々を、もう一度。<br>懐かしいおたよりを、ここに残していきます。</p>
+    <p>先生からのお知らせや、クラスでの出来事。<br>あの日のおたよりを、文章で読み返せる場所に。</p>
     <span class="newsletter-stamp">✉　OUR CLASS MEMORIES　✦</span>
     <img class="newsletter-hero-mascot" src="./assets/toyo-chan.png" alt="ふわりん">
   </section>
   <section class="newsletter-intro" aria-labelledby="newsletter-heading">
-    <div><span class="mini-kicker">PAPER COLLECTION</span><h2 id="newsletter-heading">6年2組 学級だより</h2><p>発行順に並べて、いつでも読み返せるアーカイブに。</p></div>
-    <div class="newsletter-count"><strong>—</strong><span>ISSUES</span></div>
+    <div><span class="mini-kicker">STORY COLLECTION</span><h2 id="newsletter-heading">6年2組 学級だより</h2><p>PDFではなく、記事の文章を読みやすく掲載します。</p></div>
+    <div class="newsletter-count"><strong>0</strong><span>ARTICLES</span></div>
   </section>
-  <div class="newsletter-note"><span aria-hidden="true">📌</span><div><b>ただいま掲載準備中</b><br>学級だよりの原本を確認しながら、号数・発行日を整理して順番に掲載します。</div></div>
-  <section class="newsletter-grid" aria-label="学級だよりの掲載予定">
-    <article class="newsletter-card">
-      <span class="newsletter-card-coming">COMING SOON</span>
-      <div class="newsletter-paper">
-        <div class="newsletter-paper-top"><span>CLASS 6-2</span><span>NEWSLETTER</span></div>
-        <div class="newsletter-paper-title">学級だより</div>
-        <p class="newsletter-paper-sub">みんなの毎日をつづる、クラスのおたより</p>
-        <div class="newsletter-paper-lines"><div class="newsletter-lines"></div><div class="newsletter-paper-illustration">✿</div></div>
-        <div class="newsletter-paper-footer">6年2組 · ISSUE —</div>
-      </div>
-      <div class="newsletter-card-meta"><strong>掲載準備中</strong><span>ISSUE —</span></div>
-      <p class="newsletter-card-caption">原本確認後に内容を登録します</p>
-    </article>\n<article class="newsletter-card">
-      <span class="newsletter-card-coming">COMING SOON</span>
-      <div class="newsletter-paper">
-        <div class="newsletter-paper-top"><span>CLASS 6-2</span><span>NEWSLETTER</span></div>
-        <div class="newsletter-paper-title">学級だより</div>
-        <p class="newsletter-paper-sub">みんなの毎日をつづる、クラスのおたより</p>
-        <div class="newsletter-paper-lines"><div class="newsletter-lines"></div><div class="newsletter-paper-illustration">★</div></div>
-        <div class="newsletter-paper-footer">6年2組 · ISSUE —</div>
-      </div>
-      <div class="newsletter-card-meta"><strong>掲載準備中</strong><span>ISSUE —</span></div>
-      <p class="newsletter-card-caption">原本確認後に内容を登録します</p>
-    </article>\n<article class="newsletter-card">
-      <span class="newsletter-card-coming">COMING SOON</span>
-      <div class="newsletter-paper">
-        <div class="newsletter-paper-top"><span>CLASS 6-2</span><span>NEWSLETTER</span></div>
-        <div class="newsletter-paper-title">学級だより</div>
-        <p class="newsletter-paper-sub">みんなの毎日をつづる、クラスのおたより</p>
-        <div class="newsletter-paper-lines"><div class="newsletter-lines"></div><div class="newsletter-paper-illustration">✎</div></div>
-        <div class="newsletter-paper-footer">6年2組 · ISSUE —</div>
-      </div>
-      <div class="newsletter-card-meta"><strong>掲載準備中</strong><span>ISSUE —</span></div>
-      <p class="newsletter-card-caption">原本確認後に内容を登録します</p>
-    </article>\n<article class="newsletter-card">
-      <span class="newsletter-card-coming">COMING SOON</span>
-      <div class="newsletter-paper">
-        <div class="newsletter-paper-top"><span>CLASS 6-2</span><span>NEWSLETTER</span></div>
-        <div class="newsletter-paper-title">学級だより</div>
-        <p class="newsletter-paper-sub">みんなの毎日をつづる、クラスのおたより</p>
-        <div class="newsletter-paper-lines"><div class="newsletter-lines"></div><div class="newsletter-paper-illustration">☀</div></div>
-        <div class="newsletter-paper-footer">6年2組 · ISSUE —</div>
-      </div>
-      <div class="newsletter-card-meta"><strong>掲載準備中</strong><span>ISSUE —</span></div>
-      <p class="newsletter-card-caption">原本確認後に内容を登録します</p>
-    </article>\n<article class="newsletter-card">
-      <span class="newsletter-card-coming">COMING SOON</span>
-      <div class="newsletter-paper">
-        <div class="newsletter-paper-top"><span>CLASS 6-2</span><span>NEWSLETTER</span></div>
-        <div class="newsletter-paper-title">学級だより</div>
-        <p class="newsletter-paper-sub">みんなの毎日をつづる、クラスのおたより</p>
-        <div class="newsletter-paper-lines"><div class="newsletter-lines"></div><div class="newsletter-paper-illustration">♫</div></div>
-        <div class="newsletter-paper-footer">6年2組 · ISSUE —</div>
-      </div>
-      <div class="newsletter-card-meta"><strong>掲載準備中</strong><span>ISSUE —</span></div>
-      <p class="newsletter-card-caption">原本確認後に内容を登録します</p>
-    </article>\n<article class="newsletter-card">
-      <span class="newsletter-card-coming">COMING SOON</span>
-      <div class="newsletter-paper">
-        <div class="newsletter-paper-top"><span>CLASS 6-2</span><span>NEWSLETTER</span></div>
-        <div class="newsletter-paper-title">学級だより</div>
-        <p class="newsletter-paper-sub">みんなの毎日をつづる、クラスのおたより</p>
-        <div class="newsletter-paper-lines"><div class="newsletter-lines"></div><div class="newsletter-paper-illustration">♡</div></div>
-        <div class="newsletter-paper-footer">6年2組 · ISSUE —</div>
-      </div>
-      <div class="newsletter-card-meta"><strong>掲載準備中</strong><span>ISSUE —</span></div>
-      <p class="newsletter-card-caption">原本確認後に内容を登録します</p>
-    </article>
+  <div class="newsletter-note"><span aria-hidden="true">✎</span><div><b>文章入力で掲載するアーカイブ</b><br>PDFや画像をそのまま読み込む形式ではありません。記事のタイトル・発行日・本文を入力して、サイト上で読みやすい記事として掲載します。</div></div>
+  <section class="newsletter-grid article-grid" aria-label="学級だよりの記事一覧">
+    <article class="newsletter-card article-card"><span class="article-label">ARTICLE 01</span><div class="article-card-top"><span>✿ CLASS 6-2</span><span>COMING SOON</span></div><h3>記事タイトルが入ります</h3><p class="article-date">発行日：未設定</p><p class="article-excerpt">ここに学級だよりの記事本文を入力して掲載します。文章はサイト上で読みやすい段落に整えて表示します。</p><div class="article-card-bottom">6年2組 学級だより <span>✧</span></div></article>
+    <article class="newsletter-card article-card"><span class="article-label">ARTICLE 02</span><div class="article-card-top"><span>✦ CLASS 6-2</span><span>COMING SOON</span></div><h3>記事タイトルが入ります</h3><p class="article-date">発行日：未設定</p><p class="article-excerpt">記事の文章を入力すると、このカードに見出しと本文の一部が表示されます。</p><div class="article-card-bottom">6年2組 学級だより <span>✧</span></div></article>
+    <article class="newsletter-card article-card"><span class="article-label">ARTICLE 03</span><div class="article-card-top"><span>♡ CLASS 6-2</span><span>COMING SOON</span></div><h3>記事タイトルが入ります</h3><p class="article-date">発行日：未設定</p><p class="article-excerpt">長い文章も段落を分けて、スマートフォンで読みやすく掲載します。</p><div class="article-card-bottom">6年2組 学級だより <span>✧</span></div></article>
   </section>
   <section class="newsletter-bottom">
     <strong>ふわりんより ✉</strong>
-    <p>一枚一枚に、あの頃の思い出がつまっているね。<br>準備ができたら、いっしょに読み返そう！</p>
+    <p>文章で残したおたよりも、大切な思い出のひとつ。<br>少しずつ記事を追加していこうね！</p>
   </section>
 </main>
   <footer class="footer footer-premium">
