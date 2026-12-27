@@ -1399,3 +1399,25 @@ main>section,[id]{scroll-margin-top:96px}
   font-weight:800;
   letter-spacing:.12em;
 }
+
+
+/* STEP 02 — RSVP clarity and mobile guidance */
+.rsvp-howto{max-width:900px;margin:18px auto 0;padding:18px 20px;border:1px solid #eadfd4;border-radius:17px;background:#fffdf8}
+.rsvp-howto-heading{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.rsvp-howto-heading strong{color:#594d44;font-size:15px}
+.rsvp-howto ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.rsvp-howto li{display:flex;align-items:flex-start;gap:9px;padding:11px;border-radius:12px;background:#faf4ec}
+.rsvp-howto li>span{display:grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border-radius:8px;background:#f0e1d9;color:#9b7068;font:900 9px Nunito,sans-serif}
+.rsvp-howto li>div{display:grid;gap:4px;min-width:0}
+.rsvp-howto li b{color:#62554b;font-size:10px}
+.rsvp-howto li small{color:#928276;font-size:9px;line-height:1.75}
+.rsvp-form-direct-link{display:inline-flex;align-items:center;min-height:40px;margin-top:8px;color:#9b7068;font-size:11px;font-weight:800;text-underline-offset:3px}
+.rsvp-detail-row>div{min-width:0}
+.rsvp-detail-row span{line-height:1.8}
+@media(max-width:760px){
+ .rsvp-howto{margin-top:13px;padding:15px 12px;border-radius:14px}
+ .rsvp-howto ol{grid-template-columns:minmax(0,1fr);gap:7px}
+ .rsvp-howto li{padding:10px}
+ .rsvp-howto li small{font-size:10px}
+ .rsvp-form-direct-link{min-height:44px}
+}
