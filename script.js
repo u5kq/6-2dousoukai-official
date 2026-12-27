@@ -136,26 +136,34 @@ loadAlbum();
 })();
 
 
-/* Live countdown to the announced reunion date (Japan local time). */
+/* Live countdown to the planned reunion meeting time (Japan time). */
 (function(){
  const output=document.querySelector('#event-countdown-value');
  if(!output)return;
- const target=new Date('2027-03-31T18:30:00+09:00');
+ const target=new Date('2027-03-31T18:30:00+09:00').getTime();
  const note=document.querySelector('#event-countdown-note');
+ const fields={days:document.querySelector('#countdown-days'),hours:document.querySelector('#countdown-hours'),minutes:document.querySelector('#countdown-minutes'),seconds:document.querySelector('#countdown-seconds')};
+ const pad=value=>String(value).padStart(2,'0');
  const update=()=>{
-  const diff=target.getTime()-Date.now();
+  const diff=target-Date.now();
   if(diff<=0){
-   output.textContent='開催日になりました';
-   if(note)note.textContent='当日の案内をご確認ください';
+   Object.values(fields).forEach(field=>{if(field)field.textContent='00'});
+   output.textContent=diff>-86400000?'開催日になりました':'開催日時を過ぎました';
+   if(note)note.textContent='当日の案内・最新のお知らせをご確認ください';
+   window.clearInterval(timer);
    return;
   }
-  const days=Math.ceil(diff/86400000);
+  const days=Math.floor(diff/86400000),hours=Math.floor(diff%86400000/3600000),minutes=Math.floor(diff%3600000/60000),seconds=Math.floor(diff%60000/1000);
+  if(fields.days)fields.days.textContent=String(days);
+  if(fields.hours)fields.hours.textContent=pad(hours);
+  if(fields.minutes)fields.minutes.textContent=pad(minutes);
+  if(fields.seconds)fields.seconds.textContent=pad(seconds);
   output.textContent='開催日まで あと'+days+'日';
+  if(note)note.textContent='2027年3月31日（水）18:30集合予定';
  };
  update();
- window.setInterval(update,60000);
+ const timer=window.setInterval(update,1000);
 })();
-
 
 /* Share tools and quick navigation */
 (function(){
