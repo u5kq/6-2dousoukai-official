@@ -1130,3 +1130,83 @@ a,button,input,select,textarea,summary{-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){
   .rsvp-form-shell{scroll-behavior:auto}
 }
+
+
+/* PAYMENT PAGE — REUNION PAYMENT DESK VISUAL UPGRADE */
+.payment-showcase{position:relative;isolation:isolate;overflow:hidden}
+.payment-showcase:before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:210px;background:radial-gradient(ellipse at 92% 4%,rgba(239,197,203,.26),transparent 44%),radial-gradient(ellipse at 5% 55%,rgba(201,223,232,.28),transparent 42%);pointer-events:none}
+.payment-showcase-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:24px}
+.payment-showcase-heading h2{margin:8px 0 6px}
+.payment-showcase-heading p{margin:0;color:#8d7e72;font-size:12px;line-height:1.8}
+.payment-heading-stamp{display:grid;place-items:center;flex:0 0 68px;width:68px;height:68px;border:1px dashed #d4b8aa;border-radius:50%;background:rgba(255,250,242,.8);color:#a77b75;font:900 12px/1.5 Nunito,sans-serif;letter-spacing:.08em;text-align:center;transform:rotate(8deg)}
+.payment-showcase-board{display:grid;gap:18px;padding:0;border:0;background:transparent;box-shadow:none}
+.payment-hero-card{position:relative;overflow:hidden;padding:clamp(22px,4vw,34px);border:1px solid #5c514b;border-radius:22px;background:linear-gradient(118deg,#38322e 0%,#51443d 58%,#62534a 100%);color:#fffaf2;box-shadow:0 16px 32px rgba(62,47,38,.15)}
+.payment-hero-card:after{content:"6-2";position:absolute;right:16px;bottom:-35px;color:rgba(255,255,255,.055);font:900 clamp(100px,22vw,180px)/1 Nunito,sans-serif;letter-spacing:-.1em;pointer-events:none}
+.payment-hero-top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:26px}
+.payment-overline{color:#ead7c5;font-size:9px;font-weight:900;letter-spacing:.18em}
+.payment-lock-label{padding:6px 9px;border:1px solid rgba(255,255,255,.23);border-radius:99px;color:#f5e9dd;font:800 8px Nunito,sans-serif;letter-spacing:.12em}
+.payment-total-label,.payment-total-caption{position:relative;z-index:1;display:block;color:#e2d5ca;font-size:11px}
+.payment-total-value{position:relative;z-index:1;display:block;margin:7px 0 5px;color:#fff;font-size:clamp(30px,6vw,44px);font-weight:900;letter-spacing:.04em}
+.payment-total-caption{font-size:10px}
+.payment-hero-divider{position:relative;z-index:1;height:1px;margin:23px 0 14px;background:rgba(255,255,255,.18)}
+.payment-event-meta{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;color:#e8dcd1;font-size:10px}
+.payment-event-meta b{color:#fffaf2;font-size:11px}
+.payment-progress-note{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid #eadccf;border-radius:15px;background:#fffaf1}
+.payment-progress-icon{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:#f4e7ce;color:#9c7952;font:900 14px Nunito,sans-serif}
+.payment-progress-note>div{display:grid;gap:3px;flex:1;min-width:0}
+.payment-progress-note b{color:#65574d;font-size:12px}
+.payment-progress-note small{color:#9a897c;font-size:10px;line-height:1.6}
+.payment-progress-tag{padding:5px 8px;border-radius:99px;background:#f4ead8;color:#96754c;font-size:9px;font-weight:900;white-space:nowrap}
+.payment-method-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.payment-method-card{display:flex;min-width:0;flex-direction:column;padding:18px;border:1px solid #e9dfd4;border-radius:18px;background:rgba(255,254,250,.95);box-shadow:0 8px 22px rgba(75,55,37,.045)}
+.payment-method-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.payment-method-number{color:#a28b7b;font:900 8px Nunito,sans-serif;letter-spacing:.13em}
+.payment-method-pill{padding:5px 8px;border-radius:99px;background:#f7e9e5;color:#a16f70;font-size:8px;font-weight:900;white-space:nowrap}
+.payment-method-pill.is-soft{background:#edf1e8;color:#75876a}
+.payment-brand-row{display:flex;align-items:center;gap:11px;margin:18px 0 12px}
+.payment-paypay-mark,.payment-cash-mark{display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;border-radius:13px;font:900 23px Nunito,sans-serif}
+.payment-paypay-mark{background:#e8323c;color:#fff}
+.payment-cash-mark{background:#f4ead4;color:#9b7950}
+.payment-brand-row>div{display:grid;gap:3px;min-width:0}
+.payment-brand-row strong{color:#51463e;font-size:16px}
+.payment-brand-row small{color:#9a8b7e;font-size:9px;line-height:1.5}
+.payment-method-card>p{flex:1;margin:0;color:#827469;font-size:10px;line-height:1.9}
+.payment-method-footer{display:flex;justify-content:space-between;gap:8px;margin-top:16px;padding-top:11px;border-top:1px solid #f0e8df;color:#a09286;font-size:9px}
+.payment-method-footer b{color:#78695e;font-size:9px}
+.payment-showcase-steps{padding:21px 22px;border:1px solid #e9dfd4;border-radius:18px;background:#fffefa}
+.payment-subheading{margin-bottom:14px}
+.payment-subheading h3{margin:5px 0 0;color:#594d44;font-size:17px}
+.payment-showcase-steps ol{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.payment-showcase-steps li{display:flex;align-items:flex-start;gap:13px;padding:13px 0;border-top:1px solid #f0e8df}
+.payment-step-index{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:10px;background:#f5e9e5;color:#a47776;font:900 10px Nunito,sans-serif}
+.payment-showcase-steps li>div{display:grid;gap:4px;min-width:0}
+.payment-showcase-steps li b{color:#5d5148;font-size:11px}
+.payment-showcase-steps li small{color:#918277;font-size:10px;line-height:1.75}
+.payment-guardian-note{display:flex;gap:12px;padding:16px;border:1px solid #dfe7dc;border-radius:15px;background:#f4f7f0}
+.payment-guardian-icon{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:#e4ecdc;color:#71866b}
+.payment-guardian-note strong{color:#5f7259;font-size:11px}
+.payment-guardian-note p{margin:5px 0 0;color:#7f8b78;font-size:10px;line-height:1.85}
+.payment-privacy-footer{display:flex;align-items:flex-start;gap:9px;padding:0 3px;color:#94877b}
+.payment-privacy-footer>span{font-size:13px}
+.payment-privacy-footer p{margin:0;font-size:9px;line-height:1.8}
+@media(max-width:760px){
+ .payment-showcase-heading{align-items:flex-start;margin-bottom:18px}
+ .payment-heading-stamp{flex-basis:54px;width:54px;height:54px;font-size:10px}
+ .payment-showcase-board{gap:13px}
+ .payment-hero-card{padding:21px 18px;border-radius:18px}
+ .payment-hero-top{margin-bottom:22px}
+ .payment-method-cards{grid-template-columns:minmax(0,1fr);gap:10px}
+ .payment-method-card{padding:16px}
+ .payment-brand-row{margin:14px 0 10px}
+ .payment-showcase-steps{padding:17px 15px}
+ .payment-event-meta{font-size:9px}
+ .payment-event-meta b{font-size:10px}
+ .payment-progress-note{padding:12px}
+ .payment-progress-note small{font-size:9px}
+}
+@media(max-width:390px){
+ .payment-heading-stamp{display:none}
+ .payment-overline{font-size:8px}
+ .payment-lock-label{font-size:7px}
+ .payment-method-footer{font-size:8px}
+}
