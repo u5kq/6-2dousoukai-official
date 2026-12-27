@@ -72,7 +72,17 @@
         </div>
       </div>
       <div class="event-info-strip"><span>開催日 <b>2027年3月31日（水）</b></span><span>集合 <b>18:30予定</b></span><span>会場 <b>未定</b></span></div>
-      <div class="event-countdown" aria-live="off"><span class="countdown-label">COUNTDOWN</span><strong id="event-countdown-value">開催日まで --日</strong><small id="event-countdown-note">2027年3月31日（水） 18:30予定</small></div>
+      <div class="event-countdown event-countdown-live" aria-label="開催までのカウントダウン">
+        <div class="countdown-heading"><span class="countdown-label">COUNTDOWN</span><span class="countdown-target">2027.03.31 WED · 18:30</span></div>
+        <div class="countdown-units" id="event-countdown-units" role="timer" aria-live="off">
+          <div class="countdown-unit"><strong id="countdown-days">---</strong><span>DAYS</span></div>
+          <div class="countdown-unit"><strong id="countdown-hours">--</strong><span>HOURS</span></div>
+          <div class="countdown-unit"><strong id="countdown-minutes">--</strong><span>MIN</span></div>
+          <div class="countdown-unit"><strong id="countdown-seconds">--</strong><span>SEC</span></div>
+        </div>
+        <strong class="countdown-message" id="event-countdown-value">開催日まであと --日</strong>
+        <small id="event-countdown-note">2027年3月31日（水）18:30集合予定</small>
+      </div>
       <div class="event-actions">
         <a class="utility-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=6%E5%B9%B42%E7%B5%84%20%E5%90%8C%E7%AA%93%E4%BC%9A&amp;dates=20270331/20270401&amp;details=集合時間：18%3A30予定%0A会場：決まり次第お知らせ" target="_blank" rel="noopener noreferrer">Googleカレンダーに登録 ↗</a>
         <button class="utility-button" type="button" data-download-calendar>Appleカレンダー等に登録 ↓</button>
