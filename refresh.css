@@ -2108,3 +2108,19 @@ a.organizer-social:hover{transform:translateY(-3px);box-shadow:0 7px 13px rgba(8
 @media(prefers-reduced-motion:reduce){
  .organizer-profile,.organizer-social,.organizer-bottom a{transition:none!important}
 }
+
+
+/* Organizer page: final navigation and detail pass */
+.organizer-page-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:0 auto 28px;padding:0 4px}
+.organizer-page-nav a{display:inline-flex;align-items:center;gap:10px;padding:10px 15px;border:1px solid #eadfd4;border-radius:999px;background:rgba(255,255,255,.78);box-shadow:0 4px 12px rgba(77,59,43,.045);color:#66574d;font-size:11px;font-weight:700;text-decoration:none;transition:transform .18s ease,background .18s ease}
+.organizer-page-nav a:hover{transform:translateY(-2px);background:#fff}
+.organizer-page-nav a span{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#f4e3e2;color:#a27e78;font-family:Georgia,serif;font-size:10px}
+.organizer-social[title="リンク準備中"]{cursor:default;opacity:.72}
+.organizer-social[title="リンク準備中"]:after{content:"";position:absolute}
+.organizer-social{position:relative}
+.organizer-social[title="リンク準備中"]:hover{transform:none;box-shadow:0 3px 8px rgba(81,61,44,.055)}
+#organizer-team,#organizer-values,#organizer-message-title{scroll-margin-top:90px}
+@media(max-width:680px){
+ .organizer-page-nav{display:grid;grid-template-columns:1fr;gap:7px;margin:0 auto 22px}
+ .organizer-page-nav a{justify-content:space-between;min-height:43px;padding:8px 13px}
+}
