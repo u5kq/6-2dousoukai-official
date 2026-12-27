@@ -1880,3 +1880,14 @@ main{
 @media(prefers-reduced-motion:reduce){
   .topbar .nav.open{animation:none}
 }
+
+/* Organizer page section heading */
+.organizer-section-heading{margin:0 0 16px;padding:0 2px}
+.organizer-section-heading .mini-kicker{display:block}
+.organizer-section-heading h2{margin:7px 0 5px;color:#463d36;font-size:clamp(19px,3vw,25px);line-height:1.5;letter-spacing:.035em}
+.organizer-section-heading p{margin:0;color:#897c70;font-size:11px;line-height:1.8}
+@media(max-width:760px){
+ .organizer-section-heading{margin:0 2px 12px;text-align:center}
+ .organizer-section-heading h2{font-size:19px}
+ .organizer-section-heading p{font-size:10px}
+}
