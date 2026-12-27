@@ -1064,3 +1064,17 @@ a,button,input,select,textarea,summary{-webkit-tap-highlight-color:transparent}
  .rsvp-google-frame{height:1300px!important;min-height:1300px!important}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* Countdown — polished ticket-like display */
+.event-countdown-live{padding:17px 18px 15px!important;border:1px solid #eaded2;border-radius:17px;background:linear-gradient(135deg,#fffaf1 0%,#fff3ec 52%,#f4f6ee 100%);box-shadow:0 8px 22px rgba(79,58,40,.055)}
+.countdown-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.countdown-target{color:#9c8778;font-size:9px;font-weight:850;letter-spacing:.1em}
+.countdown-units{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.countdown-unit{display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:12px 5px 10px;border:1px solid rgba(228,211,195,.85);border-radius:12px;background:rgba(255,255,255,.78)}
+.countdown-unit strong{color:#55473e;font:800 clamp(22px,4vw,34px)/1 Nunito,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.countdown-unit span{color:#a18a7b;font-size:8px;font-weight:900;letter-spacing:.16em}
+.countdown-message{display:block;margin-top:12px;color:#8d626c;font-size:14px;text-align:center;letter-spacing:.04em}
+.event-countdown-live>small{display:block;margin-top:5px;color:#9a8a7e;font-size:10px;text-align:center;line-height:1.7}
+@media(max-width:760px){.event-countdown-live{padding:14px 11px 12px!important}.countdown-heading{margin-bottom:10px}.countdown-target{font-size:8px}.countdown-units{gap:6px}.countdown-unit{padding:11px 3px 9px;border-radius:10px}.countdown-unit strong{font-size:clamp(20px,6vw,28px)}.countdown-unit span{font-size:7px}.countdown-message{font-size:13px}}
+@media(max-width:360px){.countdown-units{gap:4px}.countdown-unit{padding:9px 2px}.countdown-unit strong{font-size:20px}}
