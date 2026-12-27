@@ -1891,3 +1891,83 @@ main{
  .organizer-section-heading h2{font-size:19px}
  .organizer-section-heading p{font-size:10px}
 }
+
+
+/* 6-2 REUNION — scrapbook decoration pass */
+:root{
+ --scrap-pink:#f4dce0;--scrap-yellow:#f7edc8;--scrap-blue:#dcebf0;
+ --scrap-green:#e3eee1;--scrap-lilac:#eae3f2;--scrap-ink:#51453d;
+}
+body{
+ background-color:#fffaf3;
+ background-image:
+  radial-gradient(circle at 7% 12%,rgba(244,220,224,.38) 0 2px,transparent 3px),
+  radial-gradient(circle at 91% 34%,rgba(220,235,240,.42) 0 2px,transparent 3px),
+  radial-gradient(circle at 12% 78%,rgba(247,237,200,.42) 0 2px,transparent 3px),
+  linear-gradient(180deg,#fffaf3 0%,#fffdf9 48%,#fff8f1 100%);
+}
+.mini-kicker{
+ display:inline-flex;align-items:center;gap:8px;
+ padding:6px 11px;border:1px solid #eadbd0;border-radius:999px;
+ background:linear-gradient(135deg,#fffefa,#fff2ef);
+ box-shadow:2px 3px 0 rgba(218,190,171,.28);
+}
+.mini-kicker:before{content:"✿";color:#c88791;font-size:11px}
+.section-heading-row,.event-heading,.rsvp-heading,.payment-heading{
+ position:relative;
+}
+.section-heading-row:after,.event-heading:after,.rsvp-heading:after,.payment-heading:after{
+ content:"✧";position:absolute;right:5px;top:0;color:#d6b66e;font-size:22px;
+ transform:rotate(12deg);pointer-events:none;
+}
+.memory-grid .memory-card,.person-card,.organizer-profile,.event-ticket,
+.rsvp-panel,.payment-board,.contact-paper,.newsletter-card{
+ border-color:#eadfd3;
+ box-shadow:0 9px 24px rgba(86,65,47,.075),0 2px 0 rgba(236,220,204,.55);
+}
+.memory-grid .memory-card,.person-card,.organizer-profile,.event-ticket,
+.rsvp-panel,.payment-board,.contact-paper{
+ position:relative;overflow:hidden;
+}
+.memory-grid .memory-card:before,.person-card:before,.organizer-profile:before,
+.event-ticket:before,.rsvp-panel:before,.payment-board:before,.contact-paper:before{
+ content:"";position:absolute;top:0;left:18px;width:52px;height:8px;
+ border-radius:0 0 5px 5px;background:rgba(245,215,169,.72);
+}
+.memory-grid .memory-card:nth-child(4n+2):before,.person-card:nth-child(4n+2):before{background:rgba(232,207,220,.78)}
+.memory-grid .memory-card:nth-child(4n+3):before,.person-card:nth-child(4n+3):before{background:rgba(207,226,231,.82)}
+.memory-grid .memory-card:nth-child(4n):before,.person-card:nth-child(4n):before{background:rgba(215,231,210,.88)}
+.person-card:nth-child(3n+1){transform:rotate(-.35deg)}
+.person-card:nth-child(3n+2){transform:rotate(.3deg)}
+.person-card:nth-child(3n){transform:rotate(-.15deg)}
+.person-card:hover{transform:translateY(-3px) rotate(0);transition:transform .2s ease}
+.organizer-profile:nth-child(4n+1){background:linear-gradient(145deg,#fffdf9,#fff5f2)}
+.organizer-profile:nth-child(4n+2){background:linear-gradient(145deg,#fffdf9,#f5f9fa)}
+.organizer-profile:nth-child(4n+3){background:linear-gradient(145deg,#fffdf9,#f8f6fc)}
+.organizer-profile:nth-child(4n){background:linear-gradient(145deg,#fffdf9,#f5f9f2)}
+.event-ticket{background-image:linear-gradient(135deg,rgba(255,255,255,.8),rgba(255,246,232,.7))}
+.rsvp-panel{background-image:linear-gradient(145deg,#fffefa,#fff8f5)}
+.payment-board{background-image:linear-gradient(145deg,#fffefa,#f8f6fb)}
+.contact-paper{background-image:linear-gradient(145deg,#fffefa,#f3f8f4)}
+.newsletter-card:nth-child(4n+1){box-shadow:3px 5px 0 #f2d9dc,0 9px 22px rgba(86,65,47,.07)}
+.newsletter-card:nth-child(4n+2){box-shadow:3px 5px 0 #e2eaf0,0 9px 22px rgba(86,65,47,.07)}
+.newsletter-card:nth-child(4n+3){box-shadow:3px 5px 0 #f4e9bf,0 9px 22px rgba(86,65,47,.07)}
+.newsletter-card:nth-child(4n){box-shadow:3px 5px 0 #e0ebdc,0 9px 22px rgba(86,65,47,.07)}
+.footer-signoff{position:relative}
+.footer-signoff:before{content:"♡";position:absolute;left:5%;top:10%;color:#f4cfd5;font-size:24px;transform:rotate(-14deg)}
+.footer-signoff:after{content:"✧";position:absolute;right:8%;top:8%;color:#f5df9c;font-size:22px}
+button,a,summary{-webkit-tap-highlight-color:rgba(203,142,153,.12)}
+:focus-visible{outline:3px solid #d59aa4!important;outline-offset:3px!important}
+@media(max-width:760px){
+ body{background-size:100% 100%,100% 100%,100% 100%,100% 100%}
+ .section-heading-row:after,.event-heading:after,.rsvp-heading:after,.payment-heading:after{right:0;font-size:18px}
+ .memory-grid .memory-card,.person-card,.organizer-profile,.event-ticket,.rsvp-panel,.payment-board,.contact-paper{border-radius:19px}
+ .person-card:nth-child(n){transform:none}
+ .person-card:hover{transform:none}
+ .mini-kicker{font-size:9px;padding:6px 9px}
+ .footer-signoff:before{left:1%;top:3%;font-size:18px}
+ .footer-signoff:after{right:2%;top:3%;font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){
+ .person-card:hover{transition:none}
+}
