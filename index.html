@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" href="./assets/toyo-chan.png">
   <link rel="apple-touch-icon" href="./assets/toyo-chan.png">
   <link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="./refresh.css?v=20261227-03">
+  <link rel="stylesheet" href="./refresh.css?v=20261227-04">
 </head>
 <body>
   <div class="paper-texture"></div>
@@ -120,45 +120,43 @@
         <iframe class="rsvp-google-frame" src="https://docs.google.com/forms/d/e/1FAIpQLSfU4gtjqz25JSbqJtbp5CcT9Y2DxT_SmUnAJE-XvL5dCxxZCw/viewform?embedded=true" title="6年2組 同窓会 出欠回答フォーム" loading="eager" referrerpolicy="strict-origin-when-cross-origin" width="100%" height="1100" frameborder="0" marginheight="0" marginwidth="0">読み込んでいます…</iframe>
       </div>
     </section>
-    <section class="info-section section-wrap payment-section payment-redesign payment-compact" id="payment">
-      <div class="payment-heading">
-        <span class="mini-kicker">PAYMENT</span>
-        <h2>参加費・お支払い</h2>
+    <section class="info-section section-wrap payment-section payment-redesign payment-compact payment-showcase" id="payment">
+      <div class="payment-heading payment-showcase-heading">
+        <div><span class="mini-kicker">REUNION PAYMENT DESK</span><h2>参加費・お支払い</h2><p>安心して参加できるよう、お支払い方法をご案内します。</p></div>
+        <span class="payment-heading-stamp" aria-hidden="true">6-2<br>PAY</span>
       </div>
-      <div class="payment-board" data-checkout-url="">
-        <div class="payment-total">
-          <span>参加費（お一人）</span>
-          <strong>未確定</strong>
-          <small>金額が決まり次第、税込金額を掲載します。</small>
+      <div class="payment-board payment-showcase-board" data-checkout-url="">
+        <div class="payment-hero-card">
+          <div class="payment-hero-top"><span class="payment-overline">CLASS 6-2 · REUNION 2027</span><span class="payment-lock-label">SAFE PAYMENT</span></div>
+          <span class="payment-total-label">参加費（お一人）</span><strong class="payment-total-value">金額未定</strong>
+          <span class="payment-total-caption">税込金額は決定後に掲載します。</span><div class="payment-hero-divider"></div>
+          <div class="payment-event-meta"><span>開催日</span><b>2027年3月31日（水）</b></div>
         </div>
-        <div class="payment-status-line payment-status-pending"><span class="payment-status-dot"></span><b>正式な決済方法を確認中</b></div>
-        <div class="payment-mode-switch" role="group" aria-label="支払い方法">
-          <button class="payment-mode-button is-active" type="button" data-payment-mode="prepay" aria-pressed="true">
-            <span>01</span><b>事前払い</b><small>方法確認中</small>
-          </button>
-          <button class="payment-mode-button" type="button" data-payment-mode="onsite" aria-pressed="false">
-            <span>02</span><b>当日払い</b><small>方法確認中</small>
-          </button>
+        <div class="payment-progress-note"><span class="payment-progress-icon" aria-hidden="true">i</span><div><b>お支払い方法を確認しています</b><small>決定前に送金をお願いすることはありません。</small></div><span class="payment-progress-tag">準備中</span></div>
+        <div class="payment-method-cards">
+          <article class="payment-method-card payment-paypay-card">
+            <div class="payment-method-card-top"><span class="payment-method-number">01 / ONLINE</span><span class="payment-method-pill">利用可否を確認中</span></div>
+            <div class="payment-brand-row"><span class="payment-paypay-mark" aria-hidden="true">P</span><div><strong>PayPay</strong><small>個人間送金の利用条件を確認中</small></div></div>
+            <p>参加費の受け取りに利用できるか、公式の利用条件を確認しています。確認が取れるまで、送金用QRコードやリンクは掲載しません。</p>
+            <div class="payment-method-footer"><span>決済リンク・QRコード</span><b>未掲載</b></div>
+          </article>
+          <article class="payment-method-card payment-cash-card">
+            <div class="payment-method-card-top"><span class="payment-method-number">02 / IN PERSON</span><span class="payment-method-pill is-soft">代替案</span></div>
+            <div class="payment-brand-row"><span class="payment-cash-mark" aria-hidden="true">¥</span><div><strong>現金でのお支払い</strong><small>成人の管理者が対応予定</small></div></div>
+            <p>PayPayを利用できない場合に備え、成人の管理者による現金での受け取り方法も検討しています。</p>
+            <div class="payment-method-footer"><span>受付場所・タイミング</span><b>決定後に案内</b></div>
+          </article>
         </div>
-        <div class="payment-screen is-selected" data-payment-screen="prepay">
-          <div class="payment-status-line"><span class="payment-status-dot"></span><b>事前払い：準備中</b></div>
-          <p class="payment-brief">正式な決済サービスの利用が確認できるまで、送金・決済の受付は行いません。受付開始後、このページに公式手順を掲載します。</p>
-          <a class="payment-checkout-link" id="payment-checkout-link" href="#" aria-disabled="true" tabindex="-1">正式な受付開始までお待ちください</a>
-        </div>
-        <div class="payment-screen" data-payment-screen="onsite" hidden>
-          <div class="payment-status-line"><span class="payment-status-dot"></span><b>当日払い：準備中</b></div>
-          <p class="payment-brief">会場での支払い可否・対応方法を確認中です。会場と方法が確定するまでは、当日払いも受け付けていません。</p>
-        </div>
-        <div class="payment-steps">
-          <h3>お支払いの流れ</h3>
+        <div class="payment-steps payment-showcase-steps">
+          <div class="payment-subheading"><span class="mini-kicker">HOW IT WORKS</span><h3>お支払いまでの流れ</h3></div>
           <ol>
-            <li><b>① 金額と期限を確認</b><span>確定後、このページと参加者向け連絡でお知らせします。</span></li>
-            <li><b>② 案内された正式な方法で支払う</b><span>個人間送金や、個人のQRコードへの送金は行わないでください。</span></li>
-            <li><b>③ 支払い確認を待つ</b><span>確認方法・連絡先は受付開始前に案内します。取引画面の画像を公開の場へ投稿しないでください。</span></li>
+            <li><span class="payment-step-index">01</span><div><b>参加費を確認</b><small>金額・期限が決まり次第、このページでお知らせします。</small></div></li>
+            <li><span class="payment-step-index">02</span><div><b>正式な案内を確認</b><small>利用条件を確認した方法だけをご案内します。</small></div></li>
+            <li><span class="payment-step-index">03</span><div><b>成人管理者が入金を確認</b><small>確認後の連絡方法も、事前にわかりやすくお知らせします。</small></div></li>
           </ol>
         </div>
-        <div class="payment-parent-brief"><strong>保護者による代理決済について</strong><br>未成年の方は、必ず保護者と相談してください。保護者自身が利用できる正式な決済方法で代理支払いできるよう、対応方法を確認して案内します。子ども本人にアカウント作成・チャージ・ログイン情報の共有を求めません。</div>
-        <p class="payment-safety-note">※参加費・支払期限・決済方法・確認方法はすべて未確定です。確定前に支払いを求めることはありません。</p>
+        <div class="payment-guardian-note"><span class="payment-guardian-icon" aria-hidden="true">✳</span><div><strong>保護者の方へ</strong><p>お金の受け取り・記録・確認は成人の管理者が担当します。未成年の参加者に、個人アカウントの作成やチャージ、ログイン情報の共有を求めることはありません。</p></div></div>
+        <div class="payment-privacy-footer"><span aria-hidden="true">🔒</span><p>個人別の支払い状況や取引情報は公開しません。参加費・期限・決済方法が確定するまでは、お支払いを行わずにお待ちください。</p></div>
       </div>
     </section>
     <section class="info-section section-wrap contact-section" id="contact">
