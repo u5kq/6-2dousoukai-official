@@ -10,6 +10,7 @@
   <link rel="apple-touch-icon" href="./assets/toyo-chan.png">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./refresh.css?v=20261227-17">
+  <link rel="stylesheet" href="./living-scrapbook.css?v=20270101-1">
 </head>
 <body>
 <div class="paper-texture"></div>
@@ -221,4 +222,5 @@
 <script>
 (()=>{const input=document.getElementById('personSearch');const cards=[...document.querySelectorAll('[data-person-card]')];const status=document.getElementById('personSearchStatus');input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();let classCount=0,teacherCount=0;cards.forEach(card=>{const hit=!q||card.textContent.toLowerCase().includes(q);card.hidden=!hit;if(hit){if(card.closest('#teacherGrid'))teacherCount++;else classCount++;}});document.getElementById('classmateEmpty').hidden=classCount!==0;document.getElementById('teacherEmpty').hidden=teacherCount!==0;status.textContent=q?classCount+'人のメンバー・'+teacherCount+'人の先生が該当': 'メンバー30人を表示中';});})();
 </script>
+<script src="./living-scrapbook.js"></script>
 </body></html>
