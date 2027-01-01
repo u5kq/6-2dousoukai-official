@@ -1,0 +1,90 @@
+/* LIVING SCRAPBOOK — seasonal and local-time themes */
+:root{
+  --living-bg:#fff8ed;--living-wash:#fff1e8;--living-accent:#df91a5;
+  --living-deep:#a96f7d;--living-line:#eadbcf;--living-hour:#fffaf2;
+}
+html[data-season="spring"]{--living-bg:#fff7f5;--living-wash:#fce5ec;--living-accent:#e79ab0;--living-deep:#b86f88;--living-line:#efd7df}
+html[data-season="summer"]{--living-bg:#f2fbff;--living-wash:#e1f3f5;--living-accent:#7dbbd0;--living-deep:#548da5;--living-line:#d3e7e9}
+html[data-season="autumn"]{--living-bg:#fff8ef;--living-wash:#f8e8d5;--living-accent:#d99a67;--living-deep:#a86f45;--living-line:#ead9c5}
+html[data-season="winter"]{--living-bg:#f4f8ff;--living-wash:#e7effb;--living-accent:#91aeda;--living-deep:#647fae;--living-line:#d8e2f1}
+html[data-time="morning"]{--living-hour:#fff7e9}
+html[data-time="day"]{--living-hour:#f5fcff}
+html[data-time="evening"]{--living-hour:#fff0e9}
+html[data-time="night"]{--living-hour:#edf0fb}
+html[data-event="new-year"]{--living-accent:#c99b55;--living-deep:#98713d;--living-line:#e8d9b8}
+html[data-event="hinamatsuri"]{--living-accent:#e99ab5;--living-deep:#b86f88}
+html[data-event="tanabata"]{--living-accent:#8b9ed7;--living-deep:#596da9}
+html[data-event="halloween"]{--living-accent:#c18bca;--living-deep:#805b91}
+html[data-event="christmas"]{--living-accent:#c98283;--living-deep:#8e6265}
+html[data-event="new-year-eve"]{--living-accent:#a7a5c9;--living-deep:#777698}
+body{
+  background:linear-gradient(135deg,var(--living-bg),var(--living-hour) 48%,var(--living-wash)) !important;
+  transition:background .8s ease,color .35s ease;
+}
+body:before{
+  background:
+    radial-gradient(ellipse at 8% 10%,color-mix(in srgb,var(--living-accent) 18%,transparent),transparent 29%),
+    radial-gradient(ellipse at 92% 34%,color-mix(in srgb,var(--living-wash) 85%,transparent),transparent 28%),
+    radial-gradient(ellipse at 12% 86%,color-mix(in srgb,var(--living-accent) 10%,transparent),transparent 25%) !important;
+  transition:background .8s ease;
+}
+body:after{
+  content:"✿";position:fixed;right:clamp(12px,3vw,34px);bottom:clamp(12px,3vw,28px);
+  z-index:2;pointer-events:none;display:grid;place-items:center;width:38px;height:38px;
+  border:1px solid color-mix(in srgb,var(--living-accent) 42%,transparent);
+  border-radius:50%;background:color-mix(in srgb,var(--living-hour) 78%,transparent);
+  color:var(--living-deep);font-size:17px;opacity:.62;backdrop-filter:blur(8px);
+  transition:color .8s ease,border-color .8s ease,background .8s ease;
+}
+html[data-season="summer"] body:after{content:"☁"}
+html[data-season="autumn"] body:after{content:"✦"}
+html[data-season="winter"] body:after{content:"❄"}
+html[data-event="new-year"] body:after{content:"✧"}
+html[data-event="hinamatsuri"] body:after{content:"✿"}
+html[data-event="tanabata"] body:after{content:"☆"}
+html[data-event="halloween"] body:after{content:"✦"}
+html[data-event="christmas"] body:after{content:"❄"}
+html[data-event="new-year-eve"] body:after{content:"✧"}
+.topbar{
+  background:color-mix(in srgb,var(--living-bg) 91%,white 9%) !important;
+  border-bottom-color:var(--living-line) !important;
+  transition:background .8s ease,border-color .8s ease;
+}
+.nav a:hover,.nav a[aria-current="page"],.nav a[aria-current="location"]{color:var(--living-deep) !important}
+.brand-mark,.footer-brand-mark{background:color-mix(in srgb,var(--living-accent) 24%,white) !important}
+.hero-editorial,.members-hero,.organizer-hero,.newsletter-hero{
+  background:linear-gradient(125deg,var(--living-wash),var(--living-bg) 58%,var(--living-hour)) !important;
+  border-color:var(--living-line) !important;
+  transition:background .8s ease,border-color .8s ease;
+}
+.hero-editorial h1 span,.members-hero h1 span,.organizer-hero h1 span,.newsletter-hero h1 span{color:var(--living-deep) !important}
+.primary-button,.filter-chip.active,.members-count,.newsletter-count{
+  border-color:var(--living-deep) !important;
+}
+.primary-button{background:var(--living-deep) !important;box-shadow:4px 5px 0 color-mix(in srgb,var(--living-accent) 55%,white) !important}
+.filter-chip.active{background:var(--living-deep) !important;box-shadow:3px 3px 0 color-mix(in srgb,var(--living-accent) 48%,white) !important}
+.memories,.event-card,.rsvp-panel,.payment-board,.person-card,.organizer-profile,.newsletter-card,.newsletter-bottom{
+  border-color:var(--living-line) !important;
+}
+.memories:before{background:color-mix(in srgb,var(--living-accent) 34%,white) !important}
+.memories:after{background:color-mix(in srgb,var(--living-wash) 75%,white) !important}
+.footer,.footer-premium{
+  background:linear-gradient(120deg,var(--living-wash),var(--living-bg)) !important;
+  transition:background .8s ease;
+}
+.footer-decoration{color:color-mix(in srgb,var(--living-deep) 42%,transparent) !important}
+.living-theme-indicator{
+  flex:none;display:inline-flex;align-items:center;gap:6px;margin-left:clamp(8px,1.5vw,20px);
+  padding:7px 10px;border:1px solid var(--living-line);border-radius:999px;
+  background:color-mix(in srgb,var(--living-hour) 84%,white);color:var(--living-deep);
+  font:800 9px/1.2 Nunito,sans-serif;letter-spacing:.06em;white-space:nowrap;
+}
+.living-theme-indicator .living-theme-icon{font-size:13px}
+@media(max-width:760px){
+  .living-theme-indicator{margin-left:auto;margin-right:8px;padding:6px 8px;font-size:8px}
+  .menu-toggle{flex:none}
+  body:after{width:31px;height:31px;font-size:14px;right:10px;bottom:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  body,body:before,body:after,.topbar,.hero-editorial,.members-hero,.organizer-hero,.newsletter-hero,.footer{transition:none !important}
+}
