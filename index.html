@@ -10,6 +10,29 @@
   <link rel="apple-touch-icon" href="./assets/toyo-chan.png">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./refresh.css?v=20261227-18">
+
+  <style>
+    .top-news-section{padding-top:54px;padding-bottom:24px}
+    .top-news-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:19px}
+    .top-news-heading h2{margin:7px 0 5px;font-size:clamp(24px,4vw,34px);color:#51443d}
+    .top-news-heading p{margin:0;color:#8b7c70;font-size:12px}
+    .top-news-mark{display:grid;place-items:center;width:66px;height:66px;flex:none;border:1px solid #ead9c7;border-radius:50%;background:#fff9ef;color:#b18c72;font:900 10px/1.5 Nunito,sans-serif;letter-spacing:.1em;text-align:center;transform:rotate(8deg)}
+    .top-news-card{display:grid;grid-template-columns:minmax(240px,.9fr) minmax(0,1.1fr);gap:0;overflow:hidden;border:1px solid #eadfd3;border-radius:23px;background:#fffefa;box-shadow:0 10px 28px rgba(86,65,47,.075);color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s}
+    .top-news-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(86,65,47,.11)}
+    .top-news-image-wrap{position:relative;min-height:230px;background:#f8eee3}
+    .top-news-image-wrap img{display:block;width:100%;height:100%;min-height:230px;object-fit:cover}
+    .top-news-image-tag{position:absolute;top:15px;left:15px;padding:6px 10px;border-radius:99px;background:#d58e96;color:#fff;font:900 9px Nunito,sans-serif;letter-spacing:.12em}
+    .top-news-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(20px,3.5vw,36px)}
+    .top-news-meta{display:flex;align-items:center;gap:9px;color:#a18d7d;font:800 10px Nunito,sans-serif;letter-spacing:.1em}
+    .top-news-meta span{padding:4px 8px;border-radius:99px;background:#f8e9ec;color:#a76e79}
+    .top-news-copy h3{margin:15px 0 9px;color:#51443d;font-size:clamp(19px,3vw,26px);line-height:1.55}
+    .top-news-copy p{margin:0;color:#776b61;font-size:12px;line-height:2}
+    .top-news-link{display:inline-flex;align-items:center;gap:10px;margin-top:21px;padding-bottom:5px;border-bottom:1px solid #d8b7a9;color:#9c716e;font-size:11px;font-weight:900}
+    .top-news-link b{font-size:16px}
+    @media(max-width:650px){.top-news-section{padding-top:35px}.top-news-heading{margin-bottom:14px}.top-news-mark{width:54px;height:54px;font-size:8px}.top-news-card{grid-template-columns:1fr;border-radius:19px}.top-news-image-wrap,.top-news-image-wrap img{min-height:0;height:auto;aspect-ratio:16/9}.top-news-copy{padding:18px 17px 20px}.top-news-copy h3{font-size:19px;margin:12px 0 7px}.top-news-copy p{font-size:11px}.top-news-link{margin-top:15px}}
+    @media(prefers-reduced-motion:reduce){.top-news-card{transition:none}}
+  </style>
+
 </head>
 <body>
   <div class="paper-texture"></div>
@@ -18,6 +41,7 @@
     <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-navigation">☰</button>
     <nav class="nav" aria-label="メインメニュー" id="site-navigation">
       <a href="#memories">思い出</a>
+      <a href="#news">ニュース</a>
       <a href="#event">開催案内</a>
       <a href="#rsvp">出欠回答</a>
       <a href="#payment">支払い</a>
@@ -42,6 +66,22 @@
         </div>
         <div class="hero-art hero-mascot-wrap" aria-hidden="true"><img class="hero-mascot" src="./assets/toyo-chan.png" alt=""></div>
       </div>
+    </section>
+
+    <section class="top-news-section section-wrap" id="news" aria-labelledby="top-news-title">
+      <div class="top-news-heading">
+        <div><span class="mini-kicker">LATEST NEWS</span><h2 id="top-news-title">トップニュース</h2><p>6年2組からのお知らせをお届けします。</p></div>
+        <span class="top-news-mark" aria-hidden="true">NEWS<br>2027</span>
+      </div>
+      <a class="top-news-card" href="./news-20270101.html">
+        <div class="top-news-image-wrap"><img src="./assets/new-year-2027.svg" alt="鏡餅と梅の花を描いたお正月のイラスト"><span class="top-news-image-tag">NEW</span></div>
+        <div class="top-news-copy">
+          <div class="top-news-meta"><time datetime="2027-01-01">2027.01.01</time><span>NEW YEAR</span></div>
+          <h3>あけましておめでとうございます！</h3>
+          <p>新しい一年が、みんなにとって笑顔の多い年になりますように。2027年のごあいさつと、3月31日の同窓会についてお知らせします。</p>
+          <span class="top-news-link">記事を読む <b aria-hidden="true">↗</b></span>
+        </div>
+      </a>
     </section>
     <section class="memories section-wrap" id="memories">
       <div class="section-heading-row"><div><span class="mini-kicker">OUR MEMORIES</span><h2>思い出の写真</h2></div><p class="section-side-note">CLASS 6-2<br>PHOTO ALBUM</p></div>
