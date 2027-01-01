@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title id="title">2027年のお正月</title><desc id="desc">鏡餅と橙、松、梅の花を描いた新年のイラスト</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffaf0"/><stop offset=".58" stop-color="#f8eee3"/><stop offset="1" stop-color="#f4e2dc"/></linearGradient>
+ <linearGradient id="mochi" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e8e2d8"/></linearGradient>
+ <linearGradient id="fan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6d9d6"/><stop offset="1" stop-color="#fff0d8"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1200" height="760" fill="url(#bg)"/>
+<circle cx="160" cy="120" r="190" fill="#fff" opacity=".48"/>
+<path d="M0 625 Q250 590 510 630 T1200 610 V760 H0Z" fill="#f1dfd1" opacity=".55"/>
+<ellipse cx="760" cy="638" rx="330" ry="48" fill="#8c6a50" opacity=".15" filter="url(#shadow)"/>
+<!-- fan -->
+<path d="M190 565 Q245 145 610 120 Q970 135 1020 565 Q650 420 190 565Z" fill="url(#fan)" stroke="#d8b99e" stroke-width="7"/>
+<path d="M610 120 L610 565 M610 120 L430 540 M610 120 L790 540 M610 120 L275 550 M610 120 L945 550" fill="none" stroke="#d6b69d" stroke-width="5" opacity=".65"/>
+<path d="M280 385 Q420 260 555 360 M700 360 Q820 250 940 390" fill="none" stroke="#d98d91" stroke-width="12" opacity=".45"/>
+<!-- pine -->
+<g stroke="#54765d" stroke-width="10" stroke-linecap="round" fill="none"><path d="M900 0 Q1020 120 1180 150"/><path d="M960 38 l-75 -20 m75 20 l-12 -64 m80 95 l-15 -75 m15 75 l65 -35 m-120 10 l-85 40 m160 -2 l65 36"/></g>
+<!-- stand -->
+<path d="M500 590 L910 590 L865 680 L545 680Z" fill="#b98355"/>
+<path d="M525 590 H890 L850 635 H565Z" fill="#d6a36e"/>
+<path d="M565 595 L850 595" stroke="#f0c89a" stroke-width="8"/>
+<!-- mochi -->
+<ellipse cx="700" cy="570" rx="185" ry="75" fill="url(#mochi)" stroke="#ded7cd" stroke-width="5"/>
+<path d="M555 490 Q570 370 700 360 Q830 370 845 490 Q830 570 700 580 Q570 570 555 490Z" fill="url(#mochi)" stroke="#e4ddd4" stroke-width="5"/>
+<ellipse cx="700" cy="365" rx="130" ry="52" fill="#fff" stroke="#e5ded4" stroke-width="5"/>
+<path d="M675 348 Q690 315 730 320 Q760 330 748 365" fill="none" stroke="#f2ece3" stroke-width="8"/>
+<!-- mizuhiki -->
+<path d="M575 475 C600 410 675 420 700 485 C725 420 800 410 825 475 C845 535 765 540 700 490 C635 540 555 535 575 475Z" fill="none" stroke="#c94e4e" stroke-width="12" stroke-linecap="round"/>
+<path d="M700 485 C650 455 635 500 700 515 C765 500 750 455 700 485Z" fill="none" stroke="#f4d4c7" stroke-width="9"/>
+<path d="M700 485 l-35 78 m35 -78 l38 78" stroke="#c94e4e" stroke-width="10" stroke-linecap="round"/>
+<!-- orange -->
+<circle cx="700" cy="272" r="66" fill="#ed9b28"/><path d="M700 207 q-8 -25 8 -39" stroke="#657c4e" stroke-width="9" fill="none" stroke-linecap="round"/><ellipse cx="725" cy="226" rx="25" ry="12" fill="#6c9461" transform="rotate(-25 725 226)"/>
+<!-- plum blossoms -->
+<g transform="translate(260 630)" fill="#d9787e"><circle cx="0" cy="-28" r="22"/><circle cx="27" cy="-8" r="22"/><circle cx="17" cy="24" r="22"/><circle cx="-17" cy="24" r="22"/><circle cx="-28" cy="-8" r="22"/><circle r="10" fill="#f4d78d"/></g>
+<g transform="translate(1050 560) scale(.72)" fill="#e7a2a1"><circle cx="0" cy="-28" r="22"/><circle cx="27" cy="-8" r="22"/><circle cx="17" cy="24" r="22"/><circle cx="-17" cy="24" r="22"/><circle cx="-28" cy="-8" r="22"/><circle r="10" fill="#f4d78d"/></g>
+<g fill="#b98b72" font-family="Georgia,serif" opacity=".8"><text x="100" y="110" font-size="30" letter-spacing="8">HAPPY NEW YEAR</text><text x="100" y="158" font-size="20" letter-spacing="5">CLASS 6-2 · 2027</text></g>
+<g fill="#d5ad73"><path d="M104 260 l9 25 25 9 -25 9 -9 25 -9 -25 -25 -9 25 -9Z"/><path d="M1030 310 l7 19 19 7 -19 7 -7 19 -7 -19 -19 -7 19 -7Z"/></g>
+</svg>
