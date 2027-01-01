@@ -6,7 +6,7 @@
 html[data-season="spring"]{--living-bg:#fff7f5;--living-wash:#fce5ec;--living-accent:#e79ab0;--living-deep:#b86f88;--living-line:#efd7df}
 html[data-season="summer"]{--living-bg:#f2fbff;--living-wash:#e1f3f5;--living-accent:#7dbbd0;--living-deep:#548da5;--living-line:#d3e7e9}
 html[data-season="autumn"]{--living-bg:#fff8ef;--living-wash:#f8e8d5;--living-accent:#d99a67;--living-deep:#a86f45;--living-line:#ead9c5}
-html[data-season="winter"]{--living-bg:#f4f8ff;--living-wash:#e7effb;--living-accent:#91aeda;--living-deep:#647fae;--living-line:#d8e2f1}
+html[data-season="winter"]{--living-bg:#fff8ed;--living-wash:#fff1e8;--living-accent:#df91a5;--living-deep:#a96f7d;--living-line:#eadbcf}
 html[data-time="morning"]{--living-hour:#fff7e9}
 html[data-time="day"]{--living-hour:#f5fcff}
 html[data-time="evening"]{--living-hour:#fff0e9}
