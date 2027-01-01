@@ -126,7 +126,6 @@
       .newsletter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
     }
   </style>
-  <link rel="stylesheet" href="./living-scrapbook.css?v=20270101-1">
 </head>
 <body>
 <div class="paper-texture"></div>
@@ -203,6 +202,5 @@ nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
 document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu()});
 document.addEventListener('click',event=>{if(nav?.classList.contains('open')&&!nav.contains(event.target)&&!toggle?.contains(event.target))closeMenu()});
 </script>
-<script src="./living-scrapbook.js"></script>
 </body>
 </html>
